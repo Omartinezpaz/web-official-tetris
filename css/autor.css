@@ -1,0 +1,1255 @@
+/* ============================================
+   1.- RESET Y CONFIGURACIONES GLOBALES
+   ============================================ */
+
+/* Reset básico para eliminar márgenes y paddings por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Incluye padding y border en el cálculo del ancho */
+}
+
+/* ============================================
+   2.- ELEMENTOS BASE
+   ============================================ */
+
+/* Configuración para scroll suave en toda la página */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilos base del body */
+
+/* Contenedor para evitar scroll horizontal no deseado */
+html,
+body {
+  min-height: 100%;
+}
+body {
+  background-color: dodgerblue;
+}
+
+/* ============================================
+   3.- ENCABEZADO / HEADER
+   ============================================ */
+
+/* Header fijo en la parte superior */
+.encabezado {
+  background: black;
+  padding: 0% 10%;
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+}
+
+/* Contenedor del logo */
+.logo_container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo con efecto hover */
+.logo {
+  height: 70px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.35);
+}
+
+/* ============================================
+    4.- NAVEGACIÓN PRINCIPAL
+   ============================================ */
+
+/* Navegación en línea */
+.navegacion {
+  margin-bottom: 30px;
+  align-items: center;
+}
+
+.navegacion ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+/* Estilos de los enlaces de navegación */
+.navegacion a {
+  color: #ddd;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-size: 14px; /* La fuente retro suele necesitar tamaño más pequeño */
+  letter-spacing: 0.5px; /* Mejora legibilidad */
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700; /* Valor numérico (700 = bold) */
+  padding: 15px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navegacion a:hover {
+  color: var(--color-verde, #00ff00);
+  background: rgba(0, 255, 0, 0.1);
+}
+
+/* Efecto de subrayado animado */
+.navegacion a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-verde, #00ff00);
+  transition: width 0.3s ease; /* Anima el ancho durante 0.3 segundos */
+}
+
+.navegacion a:hover::after {
+  width: 80%; /* Al hacer hover, crece al 80% del ancho del enlace */
+}
+
+/* ============================================
+   5.- CONTENIDO PRINCIPAL
+   ============================================ */
+
+/* Contenedor principal con altura mínima */
+.contenedor-principal {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 120px); /* Resta altura del header y footer */
+}
+
+/* ============================================
+  6.-  SECCIÓN PORTADA / HERO
+   ============================================ */
+
+/* Portada con fondo fijo y gradiente superpuesto */
+.portada {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(68, 4, 158, 0.8);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(43, 201, 253, 0.9) 0%,
+      rgba(12, 98, 227, 0.8) 40%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/fomdo.png");
+
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+}
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 3px solid var(--color-rojo);
+}
+
+/* Subtítulo de la portada */
+.portada.subtitulo {
+  font-size: clamp(12px, 2vw, 18px);
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   7.- CARRUSEL AUTOMÁTICO
+   ============================================ */
+
+/* Contenedor principal del carrusel */
+.carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--color-verde);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  border-radius: 14px;
+}
+
+/* Pausa animación al hacer hover */
+.carousel-container:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+/* Track del carrusel con animación automática */
+.carousel-track {
+  display: flex;
+  width: 300%; /* 3 slides × 100% cada uno */
+  animation: carouselAuto 15s infinite linear;
+}
+
+/* Animación principal del carrusel */
+@keyframes carouselAuto {
+  0% {
+    transform: translateX(0%);
+  }
+  25% {
+    transform: translateX(0%);
+  }
+  33.33% {
+    transform: translateX(-33.333%);
+  }
+  58.33% {
+    transform: translateX(-33.333%);
+  }
+  66.66% {
+    transform: translateX(-66.666%);
+  }
+  91.66% {
+    transform: translateX(-66.666%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Slides individuales */
+.carousel-slide {
+  width: 33.333%;
+  flex-shrink: 0;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* Contenido interno del slide */
+.slide-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+/* Versión escritorio para grid de 2 columnas */
+@media (min-width: 992px) {
+  .slide-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Columna de texto */
+.slide-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .slide-text {
+    text-align: left;
+  }
+}
+
+/* Título del slide */
+.slide-title {
+  font-family: var(--fuente-principal);
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+/* Variantes de color para títulos */
+.slide-title .text-purple {
+  color: var(--color-purpura);
+  font-weight: bold;
+}
+.slide-title .text-orange {
+  color: var(--color-naranja);
+  font-weight: bold;
+}
+.slide-title .text-cyan {
+  color: var(--color-cyan);
+  font-weight: bold;
+}
+.slide-title .text-normal {
+  font-weight: normal;
+  color: white;
+}
+
+/* Descripción del slide */
+.slide-description {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  max-width: 500px;
+  color: #ddd;
+}
+
+@media (min-width: 992px) {
+  .slide-description {
+    font-size: 18px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Estilos base para botones */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  font-family: var(--fuente-principal);
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Variantes de gradiente para botones */
+.btn-gradient-candy {
+  background: linear-gradient(
+    90deg,
+    var(--color-rojo),
+    var(--color-naranja),
+    var(--color-amarillo)
+  );
+  color: var(--bg-negro);
+}
+
+.btn-gradient-royal {
+  background: linear-gradient(90deg, var(--color-azul), var(--color-purpura));
+  color: white;
+}
+
+.btn-gradient-blue {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-azul));
+  color: white;
+}
+
+/* Efecto hover para botones */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Columna de imagen */
+.slide-image {
+  text-align: center;
+}
+
+.slide-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--bg-gris-claro);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Botones de navegación (flechas) */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: 2px solid var(--color-verde);
+  padding: 15px;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--color-verde);
+  color: var(--bg-negro);
+}
+
+/* Posicionamiento específico de botones */
+.carousel-btn.prev {
+  left: 20px;
+}
+.carousel-btn.next {
+  right: 20px;
+}
+
+/* Indicadores del carrusel */
+.carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.indicator:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.indicator.active {
+  background: var(--color-verde);
+  transform: scale(1.2);
+}
+
+/* ============================================
+    ***  <!-- =========== FIN ...DE CARRUSEL AUTOMÁTICO SIN JS ****
+   ============================================ */
+
+/* ============================================
+   8.- BANNERS DECORATIVOS
+   ============================================ */
+
+/* Banner con imagen de fondo y animación de entrada */
+.banner {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  height: 120px;
+  background-image: url("../multimedia/Divider_Crop_1.png");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  position: relative;
+  margin: 0;
+  display: block;
+  animation: caerDifuminado 1.5s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Variantes específicas de banners */
+.banner-separador-1 {
+  margin-top: 40px;
+  margin-bottom: 0px;
+}
+.banner-separador-2 {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+.banner-separador-3 {
+  margin-top: 60px;
+  margin-bottom: 40px;
+}
+
+/* Animación de entrada del banner */
+@keyframes caerDifuminado {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Variantes de banners */
+.banner-parallax {
+  background-attachment: fixed;
+}
+.banner-border {
+  border-bottom: 3px solid var(--color-verde, #00ff00);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+.banner-gradient::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+}
+
+/* ============================================
+    *****  <!-- =========== FIN ...DE  BANNERS DECORATIVOS  *******
+   ============================================ */
+
+/* ============================================
+    9.- SECCIONES DE CONTENIDO GENERAL
+   ============================================ */
+
+/* ============================================
+   10.- ESTILOS ESPECÍFICOS POR SECCIÓN
+   ============================================ */
+
+/* ============================================
+   1. CLASES PARA TÍTULOS - TOTALMENTE INDEPENDIENTES
+   ============================================ */
+
+/* Título principal blanco con negrita */
+/* Título principal blanco / rojo según color que apliques */
+.titulo-tetris-blanco {
+  /* Tipografía */
+  font-family: sans-serif;
+  text-transform: uppercase;
+  text-align: right;
+  letter-spacing: -0.08em;
+  font-weight: 700; /* Peso de la fuente para el texto NEGRITA */
+  box-sizing: border-box; /* Ajusta el tamaño del elemento al borde */
+
+  /* Tamaño responsive */
+  font-size: clamp(3.75rem, 2.14rem + 4.02vw, 6rem);
+  line-height: clamp(3.75rem, 2.14rem + 4.02vw, 6rem);
+
+  /* COLOR margen Y PESO ESPECIAL */
+  color: rgb(234 0 41); /* Color rojo para el texto */
+  margin: 0 0 0 0;
+  display: flex;
+}
+
+/* ============================================
+   2. CLASES PARA PÁRRAFOS - TOTALMENTE INDEPENDIENTES
+   ============================================ */
+
+/* Párrafo con fuente Tomorrow */
+
+/* ============================================
+   3. CLASES UTILITARIAS PARA TEXTO
+   ============================================ */
+
+.parrafo-tetris-centrado {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  text-align: left;
+  color: #0b0560;
+  max-width: 800px;
+  margin: 0 0 1.5rem 0;
+  display: block;
+}
+
+/* ============================================
+    Sección HISTORIA - Tema Cyan (I-piece)  
+   ============================================ */
+
+/* Sección HISTORIA - Tema Cyan (I-piece) */
+#seccion-historia {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(0, 255, 255, 0.4);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/fomdo.png");
+
+  min-height: 100vh;
+
+  /* IMPORTANTE: dejamos la sección en flujo normal,
+     sin centrar todo con flex */
+  display: block;
+  text-align: left;
+
+  /* Espacio interior para que no quede pegado al header fijo */
+  padding: 7rem 3rem 4rem;
+
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #02634cee;
+  box-shadow:
+    inset 0 0 100px rgba(18, 116, 116, 0.2),
+    0 10px 40px rgba(0, 255, 255, 0.3);
+}
+
+/* ============================================
+   PIEZA L ESPECÍFICA PARA SECCIÓN HISTORIA
+   ============================================ */
+
+/* Contenedor para controlar posición */
+.historia-pieza-l-contenedor {
+  position: relative;
+  width: 100%;
+  height: 200px; /* da algo de espacio visible */
+  pointer-events: none;
+}
+
+/* Pieza L decorativa SOLO en historia */
+#seccion-historia .historia-pieza-l {
+  position: absolute;
+  top: 0; /* pegada arriba del contenedor */
+  left: 0; /* esquina superior izquierda */
+  width: 200px; /* tamaño razonable */
+  height: auto;
+  z-index: 1;
+  display: none; /* sigue oculta por defecto */
+}
+
+@media (min-width: 1024px) {
+  #seccion-historia .historia-pieza-l {
+    display: block;
+  }
+}
+
+/* Mostrar solo en pantallas grandes */
+@media (min-width: 1024px) {
+  #seccion-historia .historia-pieza-l {
+    display: block;
+  }
+}
+
+/* Animación específica para historia */
+#seccion-historia .historia-pieza-l-animacion {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 127, 0, 0.3));
+
+  /* Animación más sutil */
+  animation:
+    historia-flotar 8s ease-in-out infinite,
+    historia-brillar 4s ease-in-out infinite alternate;
+}
+
+/* Animaciones más suaves para historia */
+@keyframes historia-flotar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(10deg);
+  }
+}
+
+.tetris-piece-position {
+  position: absolute;
+  top: 88rem;
+  left: 5rem;
+  width: 25rem;
+  height: 25rem;
+  z-index: 100;
+}
+
+/* ============================================
+   pocisionamiento LA PIEZA L GENERAL (para otras secciones si la necesitas)
+   ============================================ */
+
+/* Esta es tu pieza L ORIGINAL - mantenla para otras secciones */
+.tetris-piece-position {
+  position: absolute;
+  top: 88rem;
+  left: 5rem;
+  width: 25rem;
+  height: 25rem;
+  z-index: 100;
+  /* etc... mantén tu estilo original */
+}
+
+/* Animación de brillo sutil */
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 5px 15px rgba(255, 127, 0, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 10px 25px rgba(255, 127, 0, 0.6));
+  }
+}
+
+/* ============================================
+   11.- PIE DE PÁGINA / FOOTER
+   ============================================ */
+
+/* Footer con gradiente y bordes superiores */
+.footer-simple {
+  background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+  color: #fff;
+  padding: 20px 20px 30px;
+  border-top: 2px solid var(--color-verde, #00ff00);
+  margin-top: 0px;
+  position: relative;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.footer-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Logo y eslogan del footer */
+.footer-marca {
+  margin-bottom: 30px;
+  padding-top: 40px;
+}
+
+.footer-logo {
+  position: relative;
+  z-index: 2;
+  height: 80px;
+  padding-top: 10px;
+  width: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.footer-eslogan {
+  color: #aaa;
+  font-size: 16px;
+  font-style: italic;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* Divisor del footer */
+.footer-divisor {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 0, 0.3),
+    rgba(0, 255, 0, 0.6),
+    rgba(0, 255, 0, 0.3),
+    transparent
+  );
+  margin: 30px auto;
+  max-width: 800px;
+}
+/* ---------------------   */
+/* Navegación del footer */
+.footer-nav {
+  margin-bottom: 30px;
+}
+
+.footer-nav-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-enlace {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 15px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-enlace:hover {
+  color: var(--color-verde, #00ff00);
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.footer-enlace::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-verde, #00ff00);
+  transition: width 0.3s ease;
+}
+
+.footer-enlace:hover::after {
+  width: 80%;
+}
+/* ------------------------  */
+
+/* Enlaces legales */
+.footer-legal-links {
+  margin: 25px 0;
+  color: #888;
+  font-size: 14px;
+}
+
+.legal-link {
+  color: #aaa;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.legal-link:hover {
+  color: var(--color-verde, #00ff00);
+}
+
+.separador {
+  margin: 0 5px;
+  color: #666;
+}
+
+/* Redes sociales */
+.footer-social {
+  margin: 40px 0;
+  padding: 25px 0;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.social-text {
+  color: #ccc;
+  font-size: 16px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.social-icon:hover {
+  transform: translateY(-5px) scale(1.1);
+  background: rgba(0, 255, 0, 0.2);
+  border-color: var(--color-verde, #00ff00);
+  box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+}
+
+.social-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Variantes de color para redes sociales */
+.social-icon.facebook:hover {
+  background: rgba(66, 103, 178, 0.2);
+  border-color: #4267b2;
+}
+.social-icon.twitter:hover {
+  background: rgba(29, 161, 242, 0.2);
+  border-color: #1da1f2;
+}
+.social-icon.instagram:hover {
+  background: rgba(225, 48, 108, 0.2);
+  border-color: #e1306c;
+}
+.social-icon.youtube:hover {
+  background: rgba(255, 0, 0, 0.2);
+  border-color: #ff0000;
+}
+
+/* Copyright */
+.footer-copyright {
+  margin: 30px 0;
+  color: #999;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.copyright-text strong {
+  color: #ccc;
+  font-weight: 600;
+}
+
+/* Mensaje educativo */
+.footer-educativo {
+  background: rgba(0, 100, 255, 0.1);
+  border: 1px solid rgba(0, 100, 255, 0.3);
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin: 25px auto;
+  max-width: 700px;
+}
+
+.educativo-text {
+  color: #88c;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.educativo-text strong {
+  color: #aaf;
+}
+
+/* Créditos de desarrollo */
+.footer-creditos {
+  margin: 40px 0 30px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 0, 0.1);
+}
+
+.creditos-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.creditos-label {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.creditos-nombres {
+  color: var(--color-verde, #00ff00);
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.creditos-proyecto {
+  color: #888;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Botón volver arriba */
+.footer-volver-arriba {
+  width: 170px;
+  height: 44px;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-verde, #00ff00);
+  color: #000;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 255, 0, 0.4);
+}
+
+.footer-volver-arriba:hover {
+  background: #fff;
+  transform: translateX(-50%) translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 255, 0, 0.6);
+}
+
+.volver-arriba-icon {
+  fill: currentColor;
+}
+
+/* Efecto de brillo animado en el footer */
+.footer-simple::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-verde, #00ff00),
+    transparent
+  );
+  animation: brilloFooter 3s infinite;
+}
+
+@keyframes brilloFooter {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ============================================
+   12.- RESPONSIVE DESIGN
+   ============================================ */
+
+/* Responsive para tablets */
+@media (max-width: 991px) and (min-width: 768px) {
+  .carousel-slide {
+    padding: 30px;
+  }
+  .slide-content {
+    gap: 30px;
+  }
+  .btn {
+    padding: 12px 24px;
+    min-width: 160px;
+  }
+
+  /* Secciones de contenido */
+  .contenido-seccion {
+    padding: 30px;
+    min-height: 400px;
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 767px) {
+  /* Carrusel móvil */
+  .carousel-container {
+    margin: 20px auto;
+    border-radius: 12px;
+  }
+  .carousel-slide {
+    padding: 20px;
+  }
+  .slide-content {
+    gap: 20px;
+  }
+  .slide-title {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  .slide-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    min-width: 140px;
+  }
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    padding: 10px;
+  }
+  .carousel-btn.prev {
+    left: 10px;
+  }
+  .carousel-btn.next {
+    right: 10px;
+  }
+  .carousel-indicators {
+    bottom: 10px;
+  }
+
+  /* Banners */
+  .banner {
+    background-size: cover;
+    background-position: bottom center;
+  }
+
+  /* Secciones de contenido */
+  .contenido-seccion {
+    padding: 40px 15px;
+  }
+
+  /* Reducir efectos en móviles para mejor performance */
+  #seccion-historia,
+  #seccion-autor,
+  #seccion-gameplay,
+  #seccion-tienda,
+  #seccion-galeria {
+    animation: none;
+    box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Footer móvil */
+  .footer-simple {
+    padding: 40px 15px 25px;
+    margin-top: 60px;
+  }
+  .footer-logo {
+    height: 50px;
+  }
+  .footer-nav-lista {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .footer-nav-lista li {
+    margin: 5px 0;
+  }
+  .footer-enlace {
+    display: block;
+    padding: 10px;
+  }
+  .social-icons {
+    gap: 15px;
+  }
+  .social-icon {
+    width: 45px;
+    height: 45px;
+  }
+  .social-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .footer-legal-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .separador {
+    display: none;
+  }
+  .footer-volver-arriba {
+    top: 20px;
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+  .copyright-text,
+  .educativo-text {
+    font-size: 13px;
+  }
+  .creditos-nombres {
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   13.- ACCESIBILIDAD
+   ============================================ */
+
+/* Enfoque visible para navegación por teclado */
+.carousel-btn:focus,
+.indicator:focus,
+.btn:focus,
+.footer-enlace:focus,
+.social-icon:focus {
+  outline: 2px solid var(--color-verde);
+  outline-offset: 2px;
+}
+
+/* Preferencias de contraste alto */
+@media (prefers-contrast: high) {
+  .btn {
+    border: 2px solid white;
+  }
+  .slide-title .text-normal {
+    color: #fff;
+  }
+}
+
+/* Preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .banner,
+  .carousel-track,
+  .titulo-tetris,
+  .seccion-divisor,
+  .footer-simple *,
+  .footer-simple::before,
+  #seccion-historia,
+  #seccion-autor,
+  #seccion-gameplay,
+  #seccion-tienda,
+  #seccion-galeria {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Modo oscuro del sistema */
+@media (prefers-color-scheme: dark) {
+  .carousel-container {
+    background: rgba(20, 20, 30, 0.9);
+  }
+  .footer-simple {
+    background: linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+  }
+}
+
+/* ============================================
+   14.- UTILIDADES
+   ============================================ */
+
+/* Clases utilitarias */
+.texto-centrado {
+  text-align: center;
+}
+.oculto {
+  display: none;
+}
+.sombra {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+.cargando {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Highlight para scroll suave  */
+.contenido-seccion:target {
+  animation: highlight 1.5s ease;
+}
+
+@keyframes highlight {
+  0% {
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+  100% {
+    background-color: inherit;
+  }
+}

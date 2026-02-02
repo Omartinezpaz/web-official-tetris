@@ -1,0 +1,57 @@
+
+/* ===== CONTENEDOR PARRAFO ===== */
+.parrafo-contenedor {
+ /* Ancho basado en contenido */
+  width: 100%;
+  max-width: 600px; /* Máximo 600px */ 
+  
+  /* CENTRADO CORRECTO */
+  margin: 2rem auto; /* 2rem arriba/abajo, auto laterales para centrar */
+  
+  /* ALTO MÁS RAZONABLE */
+  min-height: 200px; /* Altura mínima */
+  max-height: 400px; /* Altura máxima  */
+  /* O mejor: no definir height, que crezca con el contenido */
+  
+  /* POSICIONAMIENTO */
+  position: relative;
+  top: 50px; /* Ajuste desde posición normal */
+  margin-left: 50%;
+  
+  /* ESPACIADO INTERNO */
+  padding: 2rem;
+  box-sizing: border-box; /* Importante: padding incluido en width/height */
+}
+
+.section-text-derch {
+  /* TIPOGRAFÍA */
+  font-family: var(--font-heading-now);
+  font-size: 1.2rem;
+  font-weight: 400;
+  /* COLOR CON CONTRASTE */
+   color: #080000; /* Intento de color oscuro */
+ /* O usar variable: */
+  color: var(--text-primary, #080000); 
+  /* JUSTIFICACIÓN (solo para desktop) */
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+  
+ 
+  
+  /* Responsive: solo justificar en pantallas grandes */
+  @media (min-width: 768px) {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+  
+  /* Control específico para español */
+  lang: "es"; /* Ayuda al navegador con división de palabras */
+}

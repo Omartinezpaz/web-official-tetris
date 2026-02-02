@@ -1,0 +1,3069 @@
+<!doctype html>
+<html lang="es"> <!-- =  Define el idioma de tu página como español. = -->
+  <head> 
+<!-- =================== METADATOS =================== --> 
+<!-- =  Metadatos de tu página HTML. Los metadatos son información que no se ve en pantalla, pero que 
+     los navegadores, buscadores y redes sociales usan para entender tu sitio. = -->
+
+    <meta charset="UTF-8">   <!-- =  UTF‑8 permite mostrar correctamente letras como: á, é, í, ó, ú, ñ, símbolos, emojis, etc. = -->
+    <meta name="viewport" name="descripción corta de tu página. Los buscadores como Google la usan para mostrar el texto debajo del título - SEO - También la usan redes sociales cuando compartes el enlace"
+      content="Explora la historia, cultura y evolución del icónico videojuego Tetris desde su creación en 1984 
+      hasta la actualidad."/><!-- =  se ajusta al ancho real del dispositivo- zoom inicial es 100%. = -->
+  
+     <!-- = metadatos de tu página HTML. Los metadatos son información que no se ve en pantalla, pero que 
+      los navegadores, buscadores y redes sociales usan para entender tu sitio. = -->
+
+<!-- =================== OPEN GRAPH / FACEBOOK =================== -->
+<!-- todas las redes sociales (WhatsApp, Twitter/X, LinkedIn, Discord, etc.). 
+     Su propósito es controlar cómo se ve tu página cuando alguien comparte tu enlace.-->
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://tetris-official.example.com/"/>
+    <meta
+      property="og:title" 
+      content="TETRIS - Historia y Cultura del Videojuego"/>    <!-- =  Indica el tipo de contenido.-En tu caso: un sitio web. = -->
+  
+    <meta
+      property="og:description"
+      content="Explora la historia, cultura y evolución del icónico videojuego Tetris desde su creación en 1984 hasta la actualidad."/>    <!-- =  Proporciona una descripción breve del contenido de tu página. = -->
+  
+    <meta
+      property="og:image"
+      content="https://tetris-official.example.com/multimedia/imagenes/tetris-official-logo.png"/>    <!-- =  Especifica la imagen que se mostrará cuando alguien comparte tu enlace en redes sociales. = -->
+
+<!-- ===================   TWITTER     =================== --> 
+<!-- =  Configuración de Twitter para que se muestre tu página con una imagen y una descripción. = -->
+
+    <meta property="twitter:card" content="summary_large_image"/>    <!-- =  Indica el tipo de tarjeta que se mostrará en Twitter. 
+     summary_large_image: Muestra una imagen grande con el título y la descripción. = -->
+    <meta
+      property="twitter:url"
+      content="https://tetris-official.example.com/"/>    <!-- =  Especifica la URL de tu página. = -->
+    <meta
+      property="twitter:title"
+      content="TETRIS - Historia y Cultura del Videojuego"/>    <!-- =  Especifica el título que se mostrará en Twitter. = -->
+    <meta
+      property="twitter:description"
+      content="Explora la historia, cultura y evolución del icónico videojuego Tetris desde su creación en 1984 hasta la actualidad."/>    <!-- =  Especifica la descripción que se mostrará en Twitter. = -->
+    <meta
+      property="twitter:image"
+      content="https://tetris-official.example.com/multimedia/imagenes/tetris-official-logo.png"/>    <!-- =  Especifica la imagen que se mostrará en Twitter. = -->  
+
+<!-- ============================ TÍTULO =================== -->
+
+         <title>TETRIS - Historia y Cultura del Videojuego</title>    
+<!-- =  Especifica el título que se mostrará en la pestaña del navegador. = -->
+
+<!-- ============================ FUENTES =================== --> 
+<!-- =  Fuentes utilizadas en el proyecto. = -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>   
+<!-- =  Preconecta a Google Fonts para mejorar el rendimiento de carga de fuentes. = -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>   
+<!-- =  Preconecta a Google Fonts para mejorar el rendimiento de carga de fuentes. = -->  
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"/>   
+<!-- =  Carga la fuente Press Start 2P de Google Fonts. = -->
+    <!-- =  Carga la fuente Barlow Condensed de Google Fonts. = -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+
+<!-- ============================ REPRODUCTOR DE VIDEO =================== --> 
+<!-- =  Reproductor de video (Mux Player eliminado por no usarse y causar alertas de tracking) = -->
+
+<!-- ============================ ESTILOS =================== --> 
+<!-- =  Archivo CSS principal que contiene los estilos del proyecto. = -->
+
+    <link rel="stylesheet" href="css/index3.css">   
+<!-- =  Carga el archivo CSS principal para aplicar los estilos al proyecto. = -->
+
+<!-- ============================ FAVICON =================== --> 
+<!-- =  Icono que se muestra en la pestaña del navegador. = -->
+
+    <link
+      rel="icon"
+      href="multimedia/imagenes/favicon.ico"
+      type="image/x-icon"/>   
+<!-- =  Carga el ícono de la pestaña del navegador. = -->
+
+<!-- ============================ ESTRUCTURA DE DATOS (JSON-LD) =================== --> 
+<!-- =  Código JSON-LD para mejorar la indexación y el SEO del proyecto. = -->
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Tetris",
+        "description": "Un videojuego de rompecabezas originalmente diseñado y programado por Alexey Pajitnov en 1984.",
+        "genre": "Puzzle",
+        "author": {
+          "@type": "Person",
+          "name": "Alexey Pajitnov"
+        },
+        "datePublished": "1984-06-06",
+        "applicationCategory": "Game",
+        "operatingSystem": "All",
+        "url": "https://tetris-official.example.com/"
+      }
+    </script>   
+<!-- =  Carga el código JSON-LD para mejorar la indexación y el SEO del proyecto. = -->
+  </head> 
+
+  <body>
+<!-- ============================ CABECERA PRINCIPAL header =================== --> 
+<!-- =  Encabezado principal que contiene el logo y el menú de navegación. = -->
+
+    <header class="header-main">
+      <div class="header-container">
+        <h1 class="header-logo-container">
+          <img
+            src="multimedia/imagenes/Tetris_logo.png"
+            class="header-logo"
+            alt="Logo de Tetris"
+            width="150"
+            height="70">   
+<!-- =  Carga la imagen del logo de Tetris. = -->
+        </h1>
+
+<!-- ============================  MENÚ NAVEGACIÓN  =================== --> 
+<!-- =  Navegación principal que contiene los enlaces a las secciones del proyecto. = -->
+
+        <nav class="nav-main" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#inicio" class="nav-link" aria-current="page">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a href="#historia" class="nav-link">Historia</a>
+            </li>
+            <li class="nav-item">
+              <a href="#creador" class="nav-link">Creador</a>
+            </li>
+            <li class="nav-item">
+              <a href="#gameplay" class="nav-link">Gameplay</a>
+            </li>
+            <li class="nav-item">
+              <a href="#tienda" class="nav-link">Tienda</a>
+            </li>
+            <li class="nav-item">
+              <a href="#galeria" class="nav-link">Galería</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+<!-- ======================= FIN ...HEADER ============================ -->
+
+<main class="main-content"> <!-- ======= Define el contenido principal de la página, accesibilidad, SEO, mejoras de rendimiento. ======= -->
+
+<!-- ============================= SECCIÓN PORTADA ==================== -->
+
+      <section id="inicio" class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-logo-wrapper">
+          <img
+            src="multimedia/imagenes/tetris-official-logo.png"
+            alt="TETRIS - El videojuego que conquistó el mundo"
+            class="hero-logo"/>
+        </div>
+
+        <!--  ===================== FIN ...PIEZA =======  -->
+<!--  ===============  TITULOS   =======  -->
+        <h2 class="hero-heading" id="hero-title">
+          BIENVENIDO A LA<br>
+          <span class="hero-heading-accent">TETRIS</span> OFICIAL<br>
+          ¡SITIO WEB!
+        </h2>
+
+        <!--  ====================== FIN ...PIEZA =======  -->
+
+        <!-- ========== CARRUSEL DE NOTICIAS ========== -->
+        <div class="hero-carousel">
+          <div class="hero-carousel-track">
+            <!-- SLIDE 1: ORÍGENES -->
+            <div class="hero-carousel-slide slide-active" id="slide1">
+              <div class="hero-slide-content">
+                <div class="hero-slide-text">
+                  <h2 class="hero-slide-title">
+                    <span class="text-normal">Orígenes y</span>
+                    <span class="text-purple">evolución</span>
+                  </h2>
+                  <p class="hero-slide-desc">
+                    Tetris nació en 1984 en la Unión Soviética y se convirtió en
+                    uno de los videojuegos más influyentes de la historia,
+                    presente en consolas, computadoras y dispositivos móviles de
+                    todo el mundo.
+                  </p>
+                  <a href="#historia" class="btn btn-gradient-candy">
+                    <span>Ver línea de tiempo completa</span>
+                  </a>
+                </div>
+                <div class="hero-slide-image">
+                  <picture>
+                    <img
+                      src="https://www.datocms-assets.com/145957/1745972132-theperfectgame3.jpg"
+                      alt="Portada del libro The Perfect Game"
+                      loading="lazy"/>
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 2: RELOJ -->
+            <div class="hero-carousel-slide" id="slide2">
+              <div class="hero-slide-content">
+                <div class="hero-slide-text">
+                  <h2 class="hero-slide-title">
+                    <span class="text-normal">Tetris</span>
+                    <span class="text-orange">MyPlay Watch</span>
+                    <span class="text-normal">Now Available</span>
+                  </h2>
+                  <p class="hero-slide-desc">
+                    The coolest thing for your wrist since the 80s is officially
+                    HERE and SHIPPING NOW. TETRIS: My Play Watch brings the epic
+                    puzzle game to your wrist.
+                  </p>
+                  <a
+                    href="https://www.myplaywatch.com/tetrisbuynow"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-gradient-royal">
+                    <span>BUY NOW</span>
+                  </a>
+                </div>
+                <div class="hero-slide-image">
+                  <picture>
+                    <img
+                      src="https://www.datocms-assets.com/145957/1761701501-mpw-tetris-hero-1920x1080-v2.png"
+                      alt="Tetris MyPlay Watch"
+                      loading="lazy"/>
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 3: APP MÓVIL -->
+            <div class="hero-carousel-slide" id="slide3">
+              <div class="hero-slide-content">
+                <div class="hero-slide-text">
+                  <h2 class="hero-slide-title">
+                    <span class="text-cyan">Mobile Tetris</span>
+                    <span class="text-normal">- Download Today</span>
+                  </h2>
+                  <p class="hero-slide-desc">
+                    Play the official Tetris game on your mobile device.
+                    Available on iOS and Android stores.
+                  </p>
+                  <a href="#app" class="btn btn-gradient-blue">
+                    <span>DOWNLOAD</span>
+                  </a>
+                </div>
+                <div class="hero-slide-image">
+                  <picture>
+                    <img
+                      src="https://www.datocms-assets.com/145957/1767735235-officialtetrismobileapp.png"
+                      alt="Tetris Mobile App"
+                      loading="lazy"/>
+                  </picture>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            class="hero-carousel-btn hero-carousel-btn-prev"
+            aria-label="Slide anterior"
+            href="#slide1"
+            aria-hidden="true">◀
+            </a>
+          <a
+            class="hero-carousel-btn hero-carousel-btn-next"
+            aria-label="Slide siguiente"
+            href="#slide2"
+            aria-hidden="true">▶
+            </a>
+
+          <div class="hero-carousel-indicators">
+            <a class="hero-indicator indicator-active"
+              href="#slide1"
+              aria-label="Ir al slide 1">
+              </a>
+            <a class="hero-indicator"
+              href="#slide2"
+              aria-label="Ir al slide 2">
+              </a>
+            <a class="hero-indicator"
+              href="#slide3"
+              aria-label="Ir al slide 3">
+              </a>
+          </div>
+        </div>
+        <!-- ======================= FIN ...CARRUSEL ========== -->
+
+        <!-- ========== BANNER DECORATIVO SEPARADOR ========== -->
+     
+        <div class="banner"></div>
+
+        <div class="seccion-divisor"></div>
+      </section>
+
+      <!-- ============================== FIN ...SECCIÓN PORTADA =================== -->
+
+<!-- =================== SECCIÓN HISTORIA ============================ -->
+
+<section id="historia" class="content-section section-history">
+  <!-- Pieza L decorativa -->
+  <div class="section-deco-piece">
+    <img src="multimedia/piezas/L-Tetro.webp" 
+         class="deco-piece-anim" 
+         width="250" height="250" 
+         alt="Pieza Tetris L decorativa"/>
+  </div>
+ 
+<!--  ===============  TITULOS   =======  -->
+        <h2 class="hero-heading-hist" id="history-title">
+          HISTORIA<br>
+          <span class="hero-heading-rojo">ORÍGENES</span> Y 
+          EVOLUCIÓN
+        </h2>
+ 
+        <div class="section-text-contenedor section-text-titulo">
+          <h3>
+            <span class="text-cyan">Tetris</span> Desde 1984 hasta hoy...
+          </h3>
+        </div>  
+          <p class="section-text-derch parrafo-contenedor">
+            <strong>El videojuego Tetris es,</strong> sin lugar a dudas, uno de los títulos más influyentes y reconocidos en la historia de los 
+            videojuegos. Su origen se remonta a la Unión Soviética de la década de 1980, un contexto político y social marcado
+            por la Guerra Fría y la rigidez estatal, donde la creatividad tecnológica encontraba caminos insospechados para 
+            florecer. El creador de Tetris es <strong>Alekséi Leonídovich Pázhitnov</strong>, un ingeniero informático nacido en Moscú en 1955, 
+            quien trabajaba en el Centro de Computación de la Academia de Ciencias de la Unión Soviética.</p>
+
+      <div class="section-contenedor-btn">
+        <a href="page/historia.html" class="btn btn-tetris-main" aria-label="Ver línea de tiempo completa de Tetris">
+        <span class="btn-text">
+            <span class="text-cyan">Ver línea de tiempo</span> completa
+        </span>
+        </a>
+      </div>  
+        </div>
+
+        <div class="section-banner-deco"></div>
+
+        <div class="section-video-wrapper">
+          <video title="Historia de Tetris" controls width="600" height="460">
+            <source src="/multimedia/videos/historia/La historia de Tetris - Bully Magnets - Historia Documental.mp4">
+            Tu navegador no soporta el elemento video. Puedes descargar el
+            <a
+              href="/multimedia/videos/historia/La historia de Tetris - Bully Magnets - Historia Documental.mp4">video en MP4</a>.
+          </video>
+        </div> 
+        <!-- ========== BANNER DECORATIVO SEPARADOR ========== -->
+        <div class="banner"></div>
+
+        <div class="seccion-divisor"></div>
+      </section>
+
+<!-- ================== FIN ...SECCIÓN HISTORIA ============================ -->
+
+<!-- =================== SECCIÓN CREADOR ============================ -->
+<section  id="creador"  class="section-creator">
+        <!-- Pieza decorativa para Autor -->
+        <div class="section-deco-piece">
+          <img src="multimedia/piezas/T-Tetro.webp"
+            alt="Pieza Tetris O decorativa para sección Tienda" class="deco-piece-anim"
+            width="250" height="250"/>
+        </div> 
+<!--  ===============  TITULOS Y TEXTO  =======  -->
+        <h2 class="hero-heading-creador" id="creator-title-main">
+          CREADOR<br>
+          <span class="section-title-creador-azul">Alexey</span> Pajitnov
+        </h2> 
+ 
+        <div class="section-text-creador section-text-contenedor-creador section-text-titulo">
+          <h3>
+            <span class="section-text-titulo-creador">La Mente detrás de TETRIS</span>
+          </h3>
+          <p class="section-text-titulo-creador">
+            El ingeniero soviético que ideó el puzzle perfecto.
+          </p>
+        </div>
+
+        <div class="section-body-cread">
+          <p class="parrafo-contenedor-creador section-text-creador">
+            <strong>Alekséi Leonídovich Pázhitnov (nacido el 16 de abril 
+              de 1955 en Moscú)</strong> es un ingeniero informático 
+              ruso-estadounidense mundialmente reconocido por crear Tetris, 
+              uno de los videojuegos más icónicos de la historia.
+          </p>
+          <p class="parrafo-contenedor-creador section-text-creador">
+            Durante años no recibió regalías por su creación, pero con 
+            <strong>el tiempo recuperó los derechos y se convirtió en una 
+              figura clave de la industria.</strong> 
+          </p>
+        </div>
+ 
+        <div class="section-contenedor-btn">
+          <a href="page/autor.html" class="btn btn-tetris-main" aria-label="Ver más sobre el autor">
+            <span class="btn-text"><span class="text-cyan">Ver más sobre el autor</span></span>
+          </a>
+        </div>
+
+        <div class="creator-cards" role="region" aria-label="Tarjetas del creador">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <img class="ui-card-avatar" src="multimedia/imagenes/Tetris_logo.png" alt="Avatar Tetris"/>
+              <span class="ui-card-title">Tetris oficial</span>
+            </div>
+            <img class="ui-card-media" src="multimedia/imagenes/GALERIA/img-tetris_7.jpg" alt="Casco con diseño Tetris"/>
+            <span class="ui-card-overlay-title">¿Quién creó el Tetris?</span>
+          </div>
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <img class="ui-card-avatar" src="multimedia/imagenes/Tetris_logo.png" alt="Avatar Tetris"/>
+              <span class="ui-card-title">Tetris oficial</span>
+            </div>
+            <img class="ui-card-media" src="multimedia/imagenes/GALERIA/img-tetris_8.jpg" alt="Frase inspirada Tetris"/>
+          </div>
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <img class="ui-card-avatar" src="multimedia/imagenes/Tetris_logo.png" alt="Avatar Tetris"/>
+              <span class="ui-card-title">Tetris oficial</span>
+            </div>
+            <img class="ui-card-media" src="multimedia/imagenes/GALERIA/img-tetris_9.jpg" alt="Evento competitivo de Tetris"/>
+          </div>
+        </div>
+
+        <!-- ========== BANNER DECORATIVO SEPARADOR ========== -->
+        <div class="banner"></div>
+
+        <div class="seccion-divisor"></div>
+</section>
+
+<!-- ============================= FIN ...SECCIÓN CREADOR =================== -->
+
+<!-- =================== SECCIÓN GAMEPLAY =================== -->
+<section id="gameplay" class="section-gameplay">
+        <!-- Pieza decorativa para Gameplay -->
+        <div class="section-deco-piece deco-piece-z">
+          <img
+            src="multimedia/piezas/Red-Z-Tetro.webp"
+            alt="Pieza Tetris Z decorativa para sección Gameplay" class="deco-piece-anim"
+            width="287" height="287"/>
+        </div>
+        <!--  =========== FIN ...PIEZA DECORATIVA "Z" -->
+
+          <div class="section-banner-internal">
+        
+            <h2 class="hero-heading-game contenedor-hero-heading-game" id="gameplay-main-title">
+            COMO SE <br>
+            <span class="section-title-red-game">JUEGA</span> 
+            TETRIS
+          </h2>
+          </div>
+          <h3 class="section-text-titulo-game section-text-contenedor-game">
+            Domina las reglas, estrategias y secretos del juego perfecto
+          </h3>
+        
+        <div class="section-body">
+          <h2 class="section-title-white-game">Reglas básicas</h2>
+          <h2 class="title-accent-red">y estrategias</h2>
+        </div>
+        <div class="gameplay-info">
+          <h3 class="section-text-titulo-game section-text-contenedor-game">
+            Reglas básicas
+          </h3>
+          <p class="parrafo-contenedor-game section-text-derch-game">
+            Las piezas llamadas Tetriminos caen desde la parte superior del
+            tablero. Debes rotarlas y colocarlas para formar líneas completas,
+            que desaparecen al completarse y otorgan puntos.
+          </p>
+
+          <h3 class="section-text-titulo-game section-text-contenedor-game">
+            Estrategias clásicas
+          </h3>
+          <p class="parrafo-contenedor-game section-text-derch-game">
+            Mantener un pozo lateral para el Tetrimino en línea, pensar varios
+            movimientos por adelantado y evitar huecos aislados son claves para
+            alcanzar puntuaciones altas.
+          </p>
+
+          <a
+            href="page/gameplay.html"
+            class="btn-tetris-main-game gameplay-text-color">
+            Ver tutorial completo
+          </a>
+        </div>
+
+        <!-- Banner decorativo -->
+        <div class="section-banner-deco"></div>
+
+        <div class="section-video-wrapper-game">
+          <video
+            title="Tutorial De Tetris I Conviertete En Un Pro"
+            controls
+            width="800"
+            height="560">
+            <source src="multimedia/videos/gameplay/tutorial-tetris-parte-1.mp4"/>
+            Tu navegador no soporta el elemento video. Puedes descargar el
+            <a
+              href="multimedia/videos/gameplay/tutorial-tetris-parte-1.mp4">video en MP4</a>.
+          </video>
+        </div>
+        <!-- ========== BANNER DECORATIVO SEPARADOR ========== -->
+        <div class="banner"></div>
+
+        <div class="seccion-divisor"></div>
+      </section>
+
+<!-- ============================== FIN ...SECCIÓN GAMEPLAY =================== -->
+
+<!-- =================== SECCIÓN TIENDA ============================ -->
+
+      <section
+        id="tienda"
+        class="content-section section-tienda"
+        aria-labelledby="shop-title">
+        <!-- Pieza decorativa para Tienda -->
+        <div class="section-deco-piece deco-piece-o">
+          <img
+            src="multimedia/piezas/O-Tetro.webp"
+            alt="Pieza Tetris O decorativa para sección Tienda"
+            class="deco-piece-anim"
+            width="287"
+            height="287"/>
+        </div>
+        <!--  =========== FIN ...PIEZA DECORATIVA "O" -->
+
+        <div class="section-banner-internal">
+          <h2 id="shop-title" class="section-title-white section-title-tienda-color">
+            Tienda <span class="title-accent-red">Tetris</span>
+          </h2>
+          <p class="section-paragraph-centered section-text-medium-tienda section-title-tienda-color">
+            Productos oficiales y coleccionables para fans
+          </p>
+        </div>
+
+        <div class="section-body">
+          <h2 class="section-title-red section-text-shadow">
+            Productos inspirados en Tetris
+          </h2>
+          <div class="creator-cards-tienda">
+            <div class="ui-card-tienda">
+              <img
+                src="multimedia/imagenes/GALERIA/img-tetris_11.jpg"
+                alt="Camiseta oficial Tetris"
+                class="ui-card-media-tienda"/>
+              <div class="ui-card-body-tienda">
+                <h3 class="ui-card-title-tienda">Camiseta oficial Tetris</h3>
+                <p class="ui-card-desc-tienda">
+                  Diseño retro con Tetriminos clásicos.
+                </p>
+                <span class="ui-card-price-tienda">$19.99</span>
+                <div class="ui-card-actions-tienda">
+                  <a href="#" class="btn-shop-buy-tienda">Comprar</a>
+                </div>
+              </div>
+            </div>
+            <div class="ui-card-tienda">
+              <img
+                src="multimedia/imagenes/GALERIA/img-tetris_10.jpg"
+                alt="Taza Tetris"
+                class="ui-card-media-tienda"/>
+              <div class="ui-card-body-tienda">
+                <h3 class="ui-card-title-tienda">Taza Tetris</h3>
+                <p class="ui-card-desc-tienda">Perfecta para tus partidas.</p>
+                <span class="ui-card-price-tienda">$9.99</span>
+                <div class="ui-card-actions-tienda">
+                  <a href="#" class="btn-shop-buy-tienda">Comprar</a>
+                </div>
+              </div>
+            </div>
+            <div class="ui-card-tienda">
+              <img
+                src="multimedia/imagenes/GALERIA/img-tetris_0.png"
+                alt="Poster clásico Tetris"
+                class="ui-card-media-tienda"/>
+              <div class="ui-card-body-tienda">
+                <h3 class="ui-card-title-tienda">Poster clásico Tetris</h3>
+                <p class="ui-card-desc-tienda">Impresión de alta calidad.</p>
+                <span class="ui-card-price-tienda">$12.99</span>
+                <div class="ui-card-actions-tienda">
+                  <a href="#" class="btn-shop-buy-tienda">Comprar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="page/tienda.html" class="btn-tetris-main section-title-tienda-color">
+            Ver catálogo completo
+          </a>
+        </div>
+
+        <!-- Banner decorativo -->
+        <div class="section-banner-deco"></div>
+
+
+
+        <div class="section-separator-line"></div>
+        <!-- ========== BANNER DECORATIVO SEPARADOR ========== -->
+        <div class="banner"></div>
+
+        <div class="seccion-divisor"></div>
+        
+      </section>
+<!-- =============================== FIN ...SECCIÓN TIENDA ==================== -->
+
+<!-- ====================   SECCIÓN GALERÍA  ==================== -->
+      <section
+        id="galeria"
+        class="content-section section-gallery"
+        aria-labelledby="gallery-title">
+        <!-- Pieza decorativa para Galería -->
+        <div class="section-deco-piece deco-piece-j" aria-hidden="true">
+          <img
+            src="multimedia/piezas/J-Tetro.webp"
+            alt=""
+            class="deco-piece-anim"
+            width="287"
+            height="287"
+            loading="lazy"/>
+        </div>
+
+        <div class="section-banner-internal">
+          <h2 id="gallery-title" class="section-title-white gallery-text-color">
+            Galería <span class="gallery-heading">Tetris</span>
+          </h2>
+          <p
+            class="section-paragraph-centered gallery-text-medium gallery-text-color">
+            Imágenes y momentos icónicos de la historia de Tetris.
+          </p>
+        </div>
+
+        <!--  ====================== FIN ...PIEZA =======  -->
+
+        <!-- Eliminado el div redundante con clase "contenido-seccion" -->
+        <div class="gallery-body">
+          <h2 class="section-title-red section-text-shadow">
+            Una historia visual
+          </h2>
+          <p class="section-paragraph-centered section-text-normal">
+            Una selección de imágenes, portadas y momentos icónicos de Tetris a
+            lo largo de su historia.
+          </p>
+
+          <!-- Slider de imágenes - Mejorado -->
+          <!-- Slider de imágenes - Versión CSS Only -->
+          <div class="gallery-slider-wrapper">
+            <div class="gallery-slider-container">
+              <!-- Imágenes del slider -->  
+              <input type="radio" id="gallery-slide1" name="gallery-slider" checked hidden/>
+              <input type="radio" id="gallery-slide2" name="gallery-slider" hidden/>
+              <input type="radio" id="gallery-slide3" name="gallery-slider" hidden/>
+              <!-- Agrega más inputs según tus imágenes -->
+
+              <div class="slides">
+                <div class="slide" id="galeria-slide-1">
+                  <img src="multimedia/imagenes/GALERIA/img-hist-12.webp" alt="Pantalla clásica de Tetris en consola" loading="lazy"/>
+                </div>
+
+                <div class="slide" id="galeria-slide-2">
+                  <img src="multimedia/imagenes/GALERIA/img-tetris-0.png" alt="Tetris en dispositivo móvil moderno" loading="lazy"/>
+                </div>
+
+                <div class="slide" id="galeria-slide-3">
+                  <img src="multimedia/imagenes/GALERIA/img-tetris.jpg" alt="Evento competitivo de Tetris" loading="lazy"/>
+                </div>
+
+                <!-- Agrega más slides según necesites -->
+              </div>
+
+              <!-- Controles de navegación -->
+              <div class="slider-controls">
+                <label for="gallery-slide1" class="slider-dot"></label>
+                <label for="gallery-slide2" class="slider-dot"></label>
+                <label for="gallery-slide3" class="slider-dot"></label>
+                <!-- Agrega más dots según imágenes -->
+              </div>
+
+              <!-- Flechas de navegación (opcional) -->
+              <div class="slider-arrows">
+                <label for="gallery-slide1" class="arrow prev">‹</label>
+                <label for="gallery-slide2" class="arrow next">›</label>
+              </div>
+            </div>
+          </div>
+
+          <a href="page/galeria.html" class="btn-tetris texto-color-historia" aria-label="Ver todas las imágenes de la galería Tetris"> Ver galería completa
+          </a>
+        </div>
+
+        <!-- ========== BANNER DECORATIVO SEPARADOR ========== -->
+        <div class="banner"></div>
+
+        <div class="seccion-divisor"></div>
+      </section>
+<!-- ============================ FIN ...SECCIÓN GALERÍA ==================== -->
+    </main>
+
+    <!-- Sin JS: carrusel por scroll con controles de anclaje -->
+
+    <!-- ========== FOOTER - PIE DE PÁGINA ========== -->
+    <footer class="footer-simple">
+      <div class="footer-contenido">
+        <!-- ENLACE VOLVER ARRIBA -->
+        <a
+        href="#inicio" class="footer-volver-arriba" aria-label="Volver al inicio de la página">
+        <svg class="volver-arriba-icon" viewBox="0 0 24 24" width="20" height="20">
+        <path fill="currentColor" d="M7.41 15.41L12 10.83L16.59 15.41L18 14L12 8L6 14L7.41 15.41Z"></path>
+        </svg>
+        <span>Volver arriba</span>
+        </a>
+        <div class="footer-marca">
+          <img src="multimedia/imagenes/Tetris_logo.png" alt="Tetris" class="footer-logo" width="200" height="80"/>
+          <p class="footer-eslogan">El puzzle perfecto desde 1984</p>
+        </div> 
+        <div class="footer-divisor"></div>
+        <!-- NAVEGACIÓN -->
+        <nav class="footer-nav" aria-label="Enlaces del pie de página">
+          <ul class="footer-nav-lista">
+            <li><a href="#inicio" class="footer-enlace">Inicio</a></li>
+            <li><a href="#historia" class="footer-enlace">Historia</a></li>
+            <li><a href="#creador" class="footer-enlace">Creador</a></li>
+            <li><a href="#gameplay" class="footer-enlace">Gameplay</a></li>
+            <li><a href="#tienda" class="footer-enlace">Tienda</a></li>
+            <li><a href="#galeria" class="footer-enlace">Galería</a></li>
+          </ul>
+        </nav>
+        <!-- ENLACES LEGALES -->
+        <div class="footer-legal-links">
+          <a href="#privacidad" class="legal-link">Política de Privacidad</a>
+          <span class="separador">•</span>
+          <a href="#terminos" class="legal-link">Términos de Uso</a>
+          <span class="separador">•</span>
+          <a href="#cookies" class="legal-link">Política de Cookies</a>
+        </div>
+
+        <!-- REDES SOCIALES -->
+        <div class="footer-social">
+          <p class="social-text">Síguenos en redes sociales:</p>
+          <div class="social-icons">
+            <a
+              href="https://facebook.com/tetris"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Tetris"
+              class="social-icon facebook">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96C15.9164 21.5878 18.0622 20.3855 19.6099 18.57C21.1576 16.7546 22.0054 14.4456 22 12.06C22 6.53 17.5 2.04 12 2.04Z"></path>
+              </svg>
+            </a>
+            <a
+              href="https://twitter.com/tetris_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Twitter de Tetris"
+              class="social-icon twitter">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M22.46 6C21.69 6.35 20.86 6.58 20 6.69C20.88 6.16 21.56 5.32 21.88 4.31C21.05 4.81 20.13 5.16 19.16 5.36C18.37 4.5 17.26 4 16 4C13.65 4 11.73 5.92 11.73 8.29C11.73 8.63 11.77 8.96 11.84 9.27C8.28 9.09 5.11 7.38 3 4.79C2.63 5.42 2.42 6.16 2.42 6.94C2.42 8.43 3.17 9.75 4.33 10.5C3.62 10.5 2.96 10.3 2.38 10C2.38 10 2.38 10 2.38 10.03C2.38 12.11 3.86 13.85 5.82 14.24C5.46 14.34 5.08 14.39 4.69 14.39C4.42 14.39 4.15 14.36 3.89 14.31C4.43 16 6 17.26 7.89 17.29C6.43 18.45 4.58 19.13 2.56 19.13C2.22 19.13 1.88 19.11 1.54 19.07C3.44 20.29 5.7 21 8.12 21C16 21 20.33 14.46 20.33 8.79C20.33 8.6 20.33 8.42 20.32 8.23C21.16 7.63 21.88 6.87 22.46 6Z"></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://instagram.com/tetris_official"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Tetris"
+              class="social-icon instagram">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2C22 19.4 19.4 22 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8C2 4.6 4.6 2 7.8 2ZM7.6 4C5.61 4 4 5.61 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4C18.39 20 20 18.39 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6ZM12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7ZM12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9ZM17.5 6.5C18.33 6.5 19 5.83 19 5C19 4.17 18.33 3.5 17.5 3.5C16.67 3.5 16 4.17 16 5C16 5.83 16.67 6.5 17.5 6.5Z"></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://youtube.com/user/tetris"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube de Tetris"
+              class="social-icon youtube">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M10 15L15 12L10 9V15ZM21.56 7.17C21.69 7.64 21.78 8.27 21.84 9.07C21.91 9.87 21.94 10.56 21.94 11.16L22 12C22 14.19 21.84 15.8 21.56 16.83C21.31 17.73 20.73 18.31 19.83 18.56C19.36 18.69 18.5 18.78 17.18 18.84C15.88 18.91 14.69 18.94 13.59 18.94L12 19C7.81 19 5.2 18.84 4.17 18.56C3.27 18.31 2.69 17.73 2.44 16.83C2.31 16.36 2.22 15.73 2.16 14.93C2.09 14.13 2.06 13.44 2.06 12.84L2 12C2 9.81 2.16 8.2 2.44 7.17C2.69 6.27 3.27 5.69 4.17 5.44C4.64 5.31 5.5 5.22 6.82 5.16C8.12 5.09 9.31 5.06 10.41 5.06L12 5C16.19 5 18.8 5.16 19.83 5.44C20.73 5.69 21.31 6.27 21.56 7.17Z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- COPYRIGHT -->
+        <div class="footer-copyright">
+          <p class="copyright-text">
+            <strong>&copy; 1985-2024 Tetris Holding, LLC.</strong> Tetris® es
+            una marca registrada de Tetris Holding.<br>
+            Tetris Game Design by Alexey Pajitnov. Tetris Logo Design by Roger
+            Dean.<br>
+            Todos los derechos reservados.
+          </p>
+        </div>
+
+        <!-- AVISO EDUCATIVO -->
+        <div class="footer-educativo">
+          <p class="educativo-text">
+            ⓘ Este sitio es un <strong>proyecto educativo</strong> sin fines
+            comerciales.<br>
+            No está afiliado oficialmente con The Tetris Company.
+          </p>
+        </div>
+
+        <!-- CRÉDITOS -->
+        <div class="footer-creditos">
+          <div class="creditos-contenido">
+            <span class="creditos-label">Desarrollado por:</span>
+            <span class="creditos-nombres">
+              <strong>Oscar Martínez</strong>
+            </span>
+            <span class="creditos-proyecto">Proyecto académico - Historia y Cultura del Videojuego</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- ================== FIN ...PIE DE PÁGINA ========== -->
+
+    <!-- ========== SCRIPTS ========== -->
+    <!-- <script src="script.js"></script> -->
+  </body>
+</html>
+
+.
+
+
+
+
+/* ==============================
+   1. DEFINICIONES DE FUENTES
+   ============================== */
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../fuentes/barlow-condensed.woff2') format('woff2');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ==============================
+   2. VARIABLES GLOBALES
+   ============================== */
+:root {
+ 
+    
+    /* Colores específicos de sección (Tematización) 
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-info: #17a2b8;
+    --color-light: #f8f9fa;
+    --color-dark: #343a40;*/
+ 
+    
+    /* Colores de texto */
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-accent: #ff6b6b;
+    --text-parraf: #080808;
+    
+    /* Tamaños */
+    --max-width: 1200px;
+    --header-height: 80px;
+    --border-radius: 8px;
+    
+    /* Transiciones */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
+
+    /* Tipografía */
+    --font-heading: 'Press Start 2P', cursive, monospace;
+    --font-body: 'Barlow Condensed', sans-serif;
+    --font-retro: 'Courier New', monospace; 
+    --font-heading-now: 'Barlow Condensed', sans-serif; 
+    
+}
+
+/* ==============================
+   3. RESET Y ESTILOS BASE
+   ============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-heading-now);
+    color: var(--text-primary);
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ===========================================
+   TETRIS - CSS OFICIAL (VERSIÓN LIMPIA)
+   =========================================== */
+/* ==============================
+   4. ESTRUCTURA GLOBAL Y CABECERA
+   ============================== */
+.header-main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0% 10%;
+  height: 100px; 
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+}
+
+.header-container { 
+  margin-left: 20px;
+  margin-right: 40px;
+  width: 91.6667%;
+  max-width: 140rem;
+  display: flex;
+  height: 100%;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2rem;
+  background-color: #fbf7f7c9;
+  box-sizing: border-box;
+  border: 0 solid #e5e7eb;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  border-bottom-right-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}
+
+.header-logo-container {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 0; 
+}
+
+.header-logo {
+  height: 70px;
+  width: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.3));
+  transition: transform var(--transition-normal); 
+}
+
+.header-logo:hover {
+  transform: scale(1.30);
+}
+
+/* Navegación */
+.nav-main {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  align-items: center;   
+  font-family: var(--font-heading-now);
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  border-bottom: 2px solid var(--color-cyan);
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+  color: black;
+  font-family: var(--font-heading-now);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0.5rem 1rem; 
+  border-color: hsla(0, 0%, 100%, .3);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-normal);
+  text-transform: uppercase;
+  position: relative;
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-cyan);
+  transition: width 0.5s ease;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* ==============================
+   5. SECCIÓN DE PORTADA (HERO)
+   ============================== */
+#inicio {
+    min-height: 100vh;
+    padding-top: var(--header-height);
+    position: relative;
+}
+
+.hero-section {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(0, 76, 255, 0.4);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.webp");
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 100px 10%;
+  box-sizing: border-box;
+  height: 125%;
+  position: relative;
+}
+
+.hero-logo-wrapper {
+    text-align: center;
+    margin-bottom: 2rem;
+    top: 15%;
+}
+
+.hero-logo {
+    max-width: 600px;
+    width: 100%; 
+    filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.5));
+}
+
+/*#hero-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}*/
+
+.hero-heading {
+  font-family: var(--font-heading-now);
+  font-size: clamp(3.75rem, 2.14rem + 4.02vw, 6rem); /*  nuevo*/
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  text-shadow: 2px 2px 0 #000; 
+  top: 10%;
+  margin-left: 45%;
+  /*-------------*/
+  letter-spacing: -0.05em;
+  line-height: 1; 
+  text-align: left;
+  max-width: 100%;
+  position: absolute;
+  z-index: 2;
+}
+
+.hero-heading-accent {
+    color: black;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+  line-height: 1; 
+}
+
+.hero-heading-rojo {
+    color: rgb(253, 26, 5);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+  line-height: 1; 
+}
+
+.hero-heading-amarillo {
+    color: rgb(176, 255, 6);
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+  line-height: 1; 
+}
+
+/* Carrusel de Noticias */
+.hero-carousel {
+  width: 95%; 
+  margin: 2rem auto;
+  overflow: hidden;
+  position: relative;
+ 
+  min-height: 200px;
+  max-width: 1100px;  
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.561);
+  border: 2px solid var(--color-verde);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.515);
+  z-index: 2;
+}
+
+/* Pausa animación al hacer hover */
+.hero-carousel:hover .hero-carousel-track {
+  animation-play-state: paused;
+}
+
+/* Track del carrusel con animación automática */
+.hero-carousel-track {
+  display: flex; 
+  width: 300%; /* 3 slides × 100% cada uno */
+  animation: heroCarouselAuto 15s infinite linear;
+}
+
+/* Animación del carrusel */
+@keyframes heroCarouselAuto {
+  0%, 30% { transform: translateX(0); }
+  33%, 63% { transform: translateX(-33.333%); } /* Slide 2 */
+  66%, 96% { transform: translateX(-66.666%); } /* Slide 3 */
+  100% { transform: translateX(0); } /* Vuelta al inicio */
+}
+
+.hero-carousel-slide {  
+  width: 33.333%;
+  flex-shrink: 0; 
+  box-sizing: border-box;
+}
+
+.hero-slide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Cambiado a 2 columnas para desktop por defecto */
+  gap: 1.5rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius);
+  padding: 1.5rem; /* Reducido de 2rem */
+  border: 2px solid var(--color-primary);
+  max-width: 1000px;
+  margin: 0 auto;
+  /* min-height eliminado para que se ajuste al contenido */
+}
+
+/* Ajuste Mobile */
+@media (max-width: 768px) {
+  .hero-slide-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 1rem;
+  }
+}
+
+.hero-slide-text {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+ 
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+ 
+}
+
+/* ===== IMAGEN DEL SLIDE ===== */
+.hero-slide-image {
+  text-align: center; /* Si es contenedor */
+}
+
+.hero-slide-image img {
+  width: 100%;
+  height: 250px; /* Altura fija controlada */
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== BOTONES DE NAVEGACIÓN ===== */
+.hero-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.475);
+  color: white;
+  border: none;
+  padding: 1rem;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.hero-carousel-btn:hover {
+  background: var(--color-verde);
+  color: var(--bg-negro);
+}
+
+.hero-carousel-btn-prev {
+  left: 10px;
+}
+
+.hero-carousel-btn-next {
+  right: 10px;
+}
+
+/* ===== INDICADORES ===== */
+.hero-carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.hero-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hero-indicator:hover,
+.hero-indicator.active {
+  background: var(--color-verde);
+  transform: scale(1.2);
+}
+
+/* ====================================
+            6. SECCIÓN HISTORIA
+   ==================================== */
+
+
+#historia.section-history {
+  padding: 7rem 3rem 120px;
+  scroll-margin-top: 10px; 
+  --section-accent: var(--color-cyan); /* Variable local para esta sección */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(122, 182, 251, 0.4);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+
+  min-height: 100vh;
+  display: block;
+  text-align: left;
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #02634cee;
+  box-shadow:
+    inset 0 0 100px rgba(18, 116, 116, 0.2),
+    0 10px 40px rgba(0, 255, 255, 0.3);
+  position: relative;
+  overflow: hidden; /* Para contener los elementos flotantes */
+}
+  
+  /* ===========  SECCION BANNER L ======================== */
+ /* Contenedor para controlar posición */
+.section-deco-piece {
+  position: absolute; /* Cambiado a absolute */
+  margin-left: 67%;
+  top: 5%;
+  width: auto;
+  height: 100px;
+  z-index: 1;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite 2s;
+}
+
+/* La sección contenedora DEBE tener position: relative */
+.section-history {
+  position: relative;
+}
+/* ========  TITULO HISTORIA ==============  */
+
+.hero-heading-hist {
+  font-family: var(--font-heading-now);
+  font-size: clamp(3.75rem, 2.14rem + 4.02vw, 6rem); /*  nuevo*/
+  font-weight: 900;
+  text-transform: uppercase; /* Convierte todos los caracteres a mayúsculas. */
+  color: var(--color-primary);
+  text-shadow: 2px 2px 0 #000; 
+  top: 0;   /*  REVISAR */
+  margin-left: 7%; /*  REVISAR */
+  /*-------------*/
+  letter-spacing: -0.05em;
+  line-height: 1; 
+  text-align: left;
+  max-width: 100%;
+  position: relative; /*  REVISAR */
+  z-index: 2;
+}
+
+ .section-title-white {
+    color: rgb(11, 11, 11);
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.section-title-red {
+    color: var(--section-accent);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* ========  TEXTO HISTORIA ==============  */
+.section-text-contenedor  {
+  width: 47%; /* 100% - 53% = 47% de ancho */
+  margin: 2rem 0 2rem auto; /* Auto en izquierda para empujar a derecha */
+  /* margin-left: 53%; NO es necesario con margin-left: auto */
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.section-text-titulo {
+  font-family: var(--font-heading-now);
+  font-size: 2.3rem;
+  font-weight: 400;
+  /* COLOR CON CONTRASTE */
+   color: var(--text-parraf); /* Intento de color oscuro */
+ /* O usar variable: */
+  color: var(--text-parraf); 
+  /* JUSTIFICACIÓN (solo para desktop) */
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ===== CONTENEDOR PARRAFO ===== */
+.parrafo-contenedor {
+ /* Ancho basado en contenido */
+  width: 100%;
+  max-width: 600px; /* Máximo 600px */ 
+  /* CENTRADO CORRECTO */
+  margin: 2rem auto; /* 2rem arriba/abajo, auto laterales para centrar */
+  /* ALTO MÁS RAZONABLE */
+  min-height: 200px; /* Altura mínima */
+  max-height: 400px; /* Altura máxima  */
+  /* O mejor: no definir height, que crezca con el contenido */
+  /* POSICIONAMIENTO */
+  position: relative;
+  top: 0px; /* Ajuste desde posición normal */
+  margin-left: 53%;
+  /* ESPACIADO INTERNO */
+  padding: 1px;
+  box-sizing: border-box; /* Importante: padding incluido en width/height */
+}
+
+.section-text-derch {
+  /* TIPOGRAFÍA */
+  font-family: var(--font-heading-now);
+  font-size: 1.3rem;
+  font-weight: 400;
+  /* COLOR CON CONTRASTE */
+   color:  var(--text-parraf); /* Intento de color oscuro */
+ /* O usar variable: */
+  color: var(--text-parraf); 
+  /* JUSTIFICACIÓN (solo para desktop) */
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ======== CONTENEDOR DEL BOTÓN ============== */
+.section-contenedor-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 53%;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* ======== BOTÓN PRINCIPAL ============== */
+.btn-tetris-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    background-color: rgb(94, 2, 2);
+    color: color: var(--color-primary);
+    border: 2px solid var(--color-cyan);
+    border-radius: 5px;
+    font-family: "Barlow Condensed","Barlow Condensed Fallback";
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.879);
+    min-width: 200px;
+    text-align: center;
+}
+
+.btn-historia {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--bg-dark);
+    color: white;
+    border: 2px solid var(--color-cyan);
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover del botón */
+.btn-tetris-main:hover {
+    background:  rgba(253, 65, 2, 0.949);
+    color: #90fa05;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(189, 9, 9, 0.507);
+    border-color: var (--color-dark);
+}
+
+/* Efecto activo (click) */
+.btn-tetris-main:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Texto dentro del botón */
+.btn-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    line-height: 1.2;
+}
+
+/* ===== CONTENEDOR video ===== */ 
+.section-video-wrapper { 
+    position: absolute;
+    left: 10%; /* Desde la derecha */
+    top: 50%; /* Desde arriba */
+    transform: translateY(-50%); /* Centrado vertical perfecto */
+    max-width: 600px;
+    width: 60%; /* Porcentaje del ancho disponible */
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    border: 3px solid var(--section-accent);
+    box-shadow:
+        inset 0 0 100px rgba(18, 116, 116, 0.2),
+        0 10px 40px rgba(0, 255, 255, 0.3);
+    background: #000;
+    aspect-ratio: 16/9;
+    z-index: 10;
+}
+
+.section-video-wrapper video {
+    position: relative; /* Ocupa todo el contenedor */
+    top: -10%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta el video al contenedor */
+    display: block; /* Cambiado de flex a block */
+}
+
+/* Estilos avanzados para controles de video (opcional/personalización) */
+video::-webkit-media-controls-overlay-enclosure {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+video::-webkit-media-controls {
+    writing-mode: horizontal-tb;
+    direction: ltr;
+    font-family: var(--font-body);
+    color: rgb(0, 0, 0);
+}
+  
+  /* Responsive: solo justificar en pantallas grandes */
+  @media (min-width: 768px) {
+    text-align: justify;
+    text-justify: inter-word;
+  } 
+
+/* ==============================
+   7. SECCIÓN CREADOR
+   ============================== */
+#creador {
+  padding: 2rem 2rem 120px;
+  scroll-margin-top: 10px; 
+--section-accent: var(--color-cyan); /* Variable local para esta sección */
+}
+
+.section-creator {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(5, 254, 84, 0.637);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+  min-height: 100vh;
+  /* IMPORTANTE: dejamos la sección en flujo normal,
+     sin centrar todo con flex */
+  display: block;
+  text-align: left;
+  /* Espacio interior para que no quede pegado al header fijo */
+  padding: 7rem 3rem 120px;
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #02634cee;
+  box-shadow:
+    inset 0 0 100px rgba(18, 116, 116, 0.2),
+    0 10px 40px rgba(0, 255, 255, 0.3);
+  position: relative;
+}
+
+
+/* ========  TITULO CREADOR ==============  */
+.section-creador  {
+  position: absolute;
+  top: 10px;
+}
+.hero-heading-creador  {
+  font-family: var(--font-body);
+  font-size: clamp(3.75rem, 2.14rem + 4.02vw, 6rem); /*  nuevo*/
+  font-weight: 900;
+  text-transform: uppercase; /* Convierte todos los caracteres a mayúsculas. */
+  color: rgb(244, 244, 247);
+  text-shadow: 2px 2px 0 #000; 
+  top: 2%;   /*  REVISAR */
+  margin-left: 7%; /*  REVISAR */
+  /*-------------*/
+  letter-spacing: -0.05em;
+  line-height: 1; 
+  text-align: left;
+  max-width: 100%;
+  position: relative; /*  REVISAR */
+  z-index: 2;
+}
+
+.section-title-creador-azul {
+    color: rgba(9, 25, 252, 0.882);
+    font-family: var(--font-body);
+    font-size: 8.5rem;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.section-title-creador-red {
+    color: var(--section-accent);
+    font-family: var(--font-body);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* ========  TEXTO CREADOR ==============  */
+.section-text-contenedor-creador  {
+  width: 47%; /* 100% - 53% = 47% de ancho */
+  margin: 1rem 0 1rem 2rem; /* Auto en izquierda para empujar a derecha */
+  /* margin-left: 53%; NO es necesario con margin-left: auto */
+  padding: 0.5rem;
+  box-sizing: border-box;
+  top: 50px;
+}
+
+.section-text-titulo-creador {
+  font-family: var(--font-body);
+  font-size: 2.3rem;
+  font-weight: 700;
+  /* COLOR CON CONTRASTE */
+   color: var(--text-parraf); /* Intento de color oscuro */ 
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.2;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  margin-left: 3rem;
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ===== CONTENEDOR PARRAFO CREADOR ===== */
+.parrafo-contenedor-creador {
+ /* Ancho basado en contenido */
+  width: 60%;
+  max-width: 300px; /* Máximo 600px */ 
+  /* CENTRADO CORRECTO */
+  margin: 2rem 2rem; /* 2rem arriba/abajo, auto laterales para centrar */
+  /* ALTO MÁS RAZONABLE */
+  min-height: 100px; /* Altura mínima */
+  max-height: 100px; /* Altura máxima  */
+  /* O mejor: no definir height, que crezca con el contenido */
+  /* POSICIONAMIENTO */
+  position: relative;
+  top: 45%; /* Ajuste desde posición normal */
+  margin-left: 5%;
+  /* ESPACIADO INTERNO */
+  padding: 1px;
+  box-sizing: border-box; /* Importante: padding incluido en width/height */
+}
+
+.section-text-creador  {
+  /* TIPOGRAFÍA */
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 400; 
+  color:  var(--text-parraf); /* Intento de color oscuro */ 
+  color: var(--text-parraf);  
+  text-align: justify; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ======== CONTENEDOR DEL BOTÓN CREADOR ============== */
+.section-contenedor-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 2%;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* ===================== OOOOOOOJOOOOOO  ================================ */
+
+.creator-cards {
+  --card-spacing: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 0.29rem + 1.79vw, 2rem);
+  margin: 2rem 0;
+  padding: 0 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.ui-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(240px, 22vw, 320px);
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background: #ffffff;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25),
+    0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.ui-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.0) 50%
+  );
+  pointer-events: none;
+}
+
+.ui-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-weight: 700;
+  color: #111111;
+}
+
+.ui-card-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card-title {
+  font-size: 1rem;
+}
+
+.ui-card-media {
+  width: 100%;
+  height: calc(100% - 44px);
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card-overlay-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.5rem;
+  color: #ffffff;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+  line-height: 1.1;
+  padding: 0 0.75rem;
+  z-index: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ==============================
+   8. SECCIÓN GAMEPLAY
+   ============================== */
+#gameplay {
+    scroll-margin-top: 100px;
+}
+
+#creador {
+  padding: 2rem 2rem 120px;
+  scroll-margin-top: 10px; 
+--section-accent: var(--color-cyan); /* Variable local para esta sección */
+}
+
+.section-gameplay {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(254, 47, 5, 0.511);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 42, 0, 0.205) 0%,
+      rgba(255, 81, 0, 0.513) 25%,
+      rgba(127, 17, 4, 0.831) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+  min-height: 100vh;
+  /* IMPORTANTE: dejamos la sección en flujo normal,
+     sin centrar todo con flex */
+  display: block;
+  text-align: left;
+  /* Espacio interior para que no quede pegado al header fijo */
+  padding: 7rem 3rem 120px;
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #ff1606ee;
+  box-shadow:
+    inset 0 0 100px rgba(116, 39, 18, 0.2),
+    0 10px 40px rgba(255, 94, 0, 0.3);
+  position: relative;
+}
+
+.section-gameplay {
+  position: relative;
+}
+
+.contenedor-hero-heading-game {
+  position: absolute;
+  top: 2%;
+}
+
+/* --------  título gameplay*/
+.hero-heading-game {
+  font-family: var(--font-heading-now);
+  font-size: clamp(3.75rem, 2.14rem + 4.02vw, 6rem); /*  nuevo*/
+  font-weight: 900;
+  text-transform: uppercase; /* Convierte todos los caracteres a mayúsculas. */
+  color: var(--color-primary);
+  text-shadow: 2px 2px 0 #000; 
+  top: 0;   /*  REVISAR */
+  margin-left: 7%; /*  REVISAR */
+  /*-------------*/
+  letter-spacing: -0.05em;
+  line-height: 1; 
+  text-align: left;
+  max-width: 100%;
+  position: relative; /*  REVISAR */
+  z-index: 2;
+}
+ 
+.section-title-white-game {
+    color: rgb(11, 11, 11);
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.section-title-red-game {
+    color:  rgb(247, 29, 4);
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* ========  TEXTO gameplay ==============  */
+.section-text-contenedor-game  {
+  width: 47%; /* 100% - 53% = 47% de ancho */
+  margin: 2rem 0 2rem auto; /* Auto en izquierda para empujar a derecha */
+  /* margin-left: 53%; NO es necesario con margin-left: auto */
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.section-text-titulo-game {
+  font-family: var(--font-heading-now);
+  font-size: 2.3rem;
+  font-weight: 400;
+  /* COLOR CON CONTRASTE */
+   color: var(--text-parraf); /* Intento de color oscuro */
+ /* O usar variable: */
+  color: var(--text-parraf); 
+  /* JUSTIFICACIÓN (solo para desktop) */
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ===== CONTENEDOR PARRAFO ===== */
+.parrafo-contenedor-game {
+ /* Ancho basado en contenido */
+  width: 100%;
+  max-width: 600px; /* Máximo 600px */ 
+  /* CENTRADO CORRECTO */
+  margin: 2rem auto; /* 2rem arriba/abajo, auto laterales para centrar */
+  /* ALTO MÁS RAZONABLE */
+  min-height: 200px; /* Altura mínima */
+  max-height: 400px; /* Altura máxima  */
+  /* O mejor: no definir height, que crezca con el contenido */
+  /* POSICIONAMIENTO */
+  position: relative;
+  top: 0px; /* Ajuste desde posición normal */
+  margin-left: 53%;
+  /* ESPACIADO INTERNO */
+  padding: 1px;
+  box-sizing: border-box; /* Importante: padding incluido en width/height */
+}
+
+.section-text-derch-game {
+  /* TIPOGRAFÍA */
+  font-family: var(--font-heading-now);
+  font-size: 1.3rem;
+  font-weight: 400;
+  /* COLOR CON CONTRASTE */
+   color:  var(--text-parraf); /* Intento de color oscuro */
+ /* O usar variable: */
+  color: var(--text-parraf); 
+  /* JUSTIFICACIÓN (solo para desktop) */
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ======== CONTENEDOR DEL BOTÓN ============== */
+.section-contenedor-btn-game {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 53%;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* ======== BOTÓN PRINCIPAL ============== */
+.btn-tetris-main-game {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    background-color: rgb(94, 2, 2);
+    color: color: var(--color-primary);
+    border: 2px solid var(--color-cyan);
+    border-radius: 5px;
+    font-family: "Barlow Condensed","Barlow Condensed Fallback";
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.879);
+    min-width: 200px;
+    text-align: center;
+}
+
+.btn-historia-game {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--bg-dark);
+    color: white;
+    border: 2px solid var(--color-cyan);
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover del botón */
+.btn-tetris-main:hover-game {
+    background:  rgba(253, 65, 2, 0.949);
+    color: #90fa05;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(189, 9, 9, 0.507);
+    border-color: var (--color-dark);
+}
+
+/* Efecto activo (click) */
+.btn-tetris-main:active-game {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Texto dentro del botón */
+.btn-text-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    line-height: 1.2;
+}
+
+/* ===== CONTENEDOR video ===== */ 
+.section-video-wrapper-game { 
+    position: absolute;
+    left: 10%; /* Desde la derecha */
+    top: 50%; /* Desde arriba */
+    transform: translateY(-50%); /* Centrado vertical perfecto */
+    max-width: 600px;
+    width: 60%; /* Porcentaje del ancho disponible */
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    border: 3px solid var(--section-accent);
+    box-shadow:
+        inset 0 0 100px rgba(18, 116, 116, 0.2),
+        0 10px 40px rgba(0, 255, 255, 0.3);
+    background: #000;
+    aspect-ratio: 16/9;
+    z-index: 10;
+}
+
+.section-video-wrapper-game video {
+    position: relative; /* Ocupa todo el contenedor */
+    top: 0%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta el video al contenedor */
+    display: block; /* Cambiado de flex a block */
+}
+
+/* Estilos avanzados para controles de video (opcional/personalización) */
+video::-webkit-media-controls-overlay-enclosure {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+video::-webkit-media-controls {
+    writing-mode: horizontal-tb;
+    direction: ltr;
+    font-family: var(--font-body);
+    color: rgb(0, 0, 0);
+}
+  
+  /* Responsive: solo justificar en pantallas grandes */
+  @media (min-width: 768px) {
+    text-align: justify;
+    text-justify: inter-word;
+  } 
+/* ==============================
+   10. SECCIÓN TIENDA
+   ============================== */
+#tienda {
+    scroll-margin-top: 100px;
+}
+
+#tienda {
+  padding: 2rem 2rem 120px;
+  scroll-margin-top: 10px; 
+--section-accent: var(--color-cyan); /* Variable local para esta sección */
+}
+
+#tienda.section-tienda {
+  padding: 2rem 2rem 120px;
+  scroll-margin-top: 10px; 
+  --section-accent: var(--color-cyan); /* Variable local para esta sección */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(5, 254, 84, 0.637);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+  min-height: 100vh;
+  /* IMPORTANTE: dejamos la sección en flujo normal,
+     sin centrar todo con flex */
+  display: block;
+  text-align: left;
+  /* Espacio interior para que no quede pegado al header fijo */
+  padding: 7rem 3rem 120px;
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #02634cee;
+  box-shadow:
+    inset 0 0 100px rgba(18, 116, 116, 0.2),
+    0 10px 40px rgba(0, 255, 255, 0.3);
+  position: relative;
+}
+/*
+.deco-piece-t {
+    top: 20%;
+    right: 10%;
+    animation: float 6s ease-in-out infinite 2s;*/
+}
+
+/* ========  TITULO TIENDA ==============  */
+
+.hero-heading-tienda  { 
+  font-family: var(--font-body);
+  font-size: clamp(3.75rem, 2.14rem + 4.02vw, 6rem); /*  nuevo*/
+  font-weight: 900;
+  text-transform: uppercase; /* Convierte todos los caracteres a mayúsculas. */
+  color: rgb(244, 244, 247);
+  text-shadow: 2px 2px 0 #000; 
+  top: 2%;   /*  REVISAR */
+  margin-left: 7%; /*  REVISAR */
+  /*-------------*/
+  letter-spacing: -0.05em;
+  line-height: 1; 
+  text-align: left;
+  max-width: 100%;
+  position: relative; /*  REVISAR */
+  z-index: 2;
+}
+
+.section-title-tienda-red {
+    color: var(--section-accent);
+    font-family: var(--font-body);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* ========  TEXTO TIENDA ==============  */
+.section-text-contenedor-tienda  {
+  width: 47%; /* 100% - 53% = 47% de ancho */
+  margin: 1rem 0 1rem 2rem; /* Auto en izquierda para empujar a derecha */
+  /* margin-left: 53%; NO es necesario con margin-left: auto */
+  padding: 0.5rem;
+  box-sizing: border-box;
+  top: 50px;
+}
+
+.section-text-titulo-tienda  {
+  font-family: var(--font-body);
+  font-size: 2.3rem;
+  font-weight: 700;
+  /* COLOR CON CONTRASTE */
+   color: var(--text-parraf); /* Intento de color oscuro */ 
+  text-align: left; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.2;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  margin-left: 3rem;
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ===== CONTENEDOR PARRAFO TIENDA ===== */
+.parrafo-contenedor-tienda {
+ /* Ancho basado en contenido */
+  width: 60%;
+  max-width: 300px; /* Máximo 600px */ 
+  /* CENTRADO CORRECTO */
+  margin: 2rem 2rem; /* 2rem arriba/abajo, auto laterales para centrar */
+  /* ALTO MÁS RAZONABLE */
+  min-height: 100px; /* Altura mínima */
+  max-height: 100px; /* Altura máxima  */
+  /* O mejor: no definir height, que crezca con el contenido */
+  /* POSICIONAMIENTO */
+  position: relative;
+  top: 45%; /* Ajuste desde posición normal */
+  margin-left: 5%;
+  /* ESPACIADO INTERNO */
+  padding: 1px;
+  box-sizing: border-box; /* Importante: padding incluido en width/height */
+}
+
+.section-text-tienda  {
+  /* TIPOGRAFÍA */
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 400; 
+  color:  var(--text-parraf); /* Intento de color oscuro */ 
+  color: var(--text-parraf);  
+  text-align: justify; /* Mobile first: alineado izquierda */
+  /* Mejoras de legibilidad */
+  hyphens: auto;
+  line-height: 1.7;
+  /* Límite de ancho de línea */
+  max-width: 70ch; /* 70 caracteres por línea óptimo */
+  /* Optimizaciones tipográficas */
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+/* ======== CONTENEDOR DEL BOTÓN TIENDA ============== */
+.section-contenedor-btn-tienda {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 2%;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* ===================== OOOOOOOJOOOOOO  ================================ */
+
+.creator-cards-tienda {
+  --card-spacing: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 0.29rem + 1.79vw, 2rem);
+  margin: 2rem 0;
+  padding: 0 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.ui-card-tienda {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(240px, 22vw, 320px);
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background: #ffffff;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25),
+    0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.ui-card-tienda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.0) 50%
+  );
+  pointer-events: none;
+}
+
+.ui-card-header-tienda {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-weight: 700;
+  color: #111111;
+}
+
+.ui-card-avatar-tienda {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card-title {
+  font-size: 1rem;
+}
+
+.ui-card-media-tienda  {
+  width: 100%;
+  height: calc(100% - 44px);
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card-overlay-title-tienda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.5rem;
+  color: #ffffff;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+  line-height: 1.1;
+  padding: 0 0.75rem;
+  z-index: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ========== ESTILOS GENERALES ========== */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== ENCABEZADO TIENDA ========== */
+.store-header {
+    background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+    padding: 25px 0;
+    border-bottom: 4px solid #00f3ff;
+    box-shadow: 0 4px 20px rgba(0, 243, 255, 0.2);
+    text-align: center;
+}
+
+.store-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, #ff0080, #00f3ff, #ffeb3b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(255, 0, 128, 0.3);
+}
+
+.tetris-logo {
+    display: inline-block;
+    transform: skew(-5deg);
+}
+
+.store-subtitle {
+    font-size: 1.2rem;
+    color: #a0a0e0;
+    font-weight: 300;
+    margin-left: 10px;
+}
+
+.store-tagline {
+    font-size: 1.1rem;
+    color: #88d3ff;
+    font-weight: 300;
+    margin-top: 5px;
+}
+
+/* ========== SECCIÓN PRINCIPAL ========== */
+.main-content {
+    padding: 40px 0;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.section-description {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #b0b0ff;
+    max-width: 800px;
+    margin: 0 auto 40px;
+}
+
+/* ========== CARRUSEL DE PRODUCTOS ========== */
+.store-carousel {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(26, 26, 46, 0.8);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+}
+
+.store-carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    gap: 0;
+}
+
+.store-carousel-slide {
+    min-width: 100%;
+    padding: 10px;
+    display: none;
+}
+
+.store-carousel-slide.slide-active {
+    display: block;
+}
+
+/* ========== CARD DE PRODUCTO ========== */
+.product-card {
+    background: linear-gradient(145deg, #1e1e3a, #252547);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 243, 255, 0.2);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: linear-gradient(90deg, #ff0080, #ff5252);
+    color: white;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(255, 0, 128, 0.3);
+}
+
+.product-image {
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+    background: #0f0f1f;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-content {
+    padding: 25px;
+}
+
+.product-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.text-normal {
+    color: #ffffff;
+}
+
+.text-orange {
+    color: #ff9800;
+}
+
+.text-purple {
+    color: #9c27b0;
+}
+
+.text-cyan {
+    color: #00bcd4;
+}
+
+.text-yellow {
+    color: #ffeb3b;
+}
+
+.product-description {
+    color: #ccccff;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ========== CARACTERÍSTICAS DEL PRODUCTO ========== */
+.product-features {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 243, 255, 0.1);
+    padding: 8px 12px;
+    border-radius: 10px;
+    min-width: 140px;
+}
+
+.feature i {
+    color: #00f3ff;
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.feature span {
+    font-size: 0.9rem;
+    color: #b0b0ff;
+}
+
+/* ========== PRECIO DEL PRODUCTO ========== */
+.product-price {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.current-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #4caf50;
+    margin-right: 15px;
+}
+
+.original-price {
+    font-size: 1.5rem;
+    color: #888;
+    text-decoration: line-through;
+    margin-right: 15px;
+}
+
+.discount {
+    background: linear-gradient(90deg, #ff5252, #ff0080);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* ========== BOTONES DE ACCIÓN ========== */
+.product-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.btn-add-to-cart {
+    background: linear-gradient(90deg, #2196f3, #1976d2);
+    color: white;
+}
+
+.btn-add-to-cart:hover {
+    background: linear-gradient(90deg, #1976d2, #0d47a1);
+    box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+}
+
+.btn-buy-now {
+    background: linear-gradient(90deg, #ff9800, #f57c00);
+    color: white;
+}
+
+.btn-buy-now:hover {
+    background: linear-gradient(90deg, #f57c00, #e65100);
+    box-shadow: 0 5px 15px rgba(255, 152, 0, 0.4);
+}
+
+/* ========== CONTROLES DEL CARRUSEL ========== */
+.store-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 243, 255, 0.2);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 20;
+}
+
+.store-carousel-btn:hover {
+    background: rgba(0, 243, 255, 0.4);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+}
+
+.store-carousel-btn-prev {
+    left: 10px;
+}
+
+.store-carousel-btn-next {
+    right: 10px;
+}
+
+.store-carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.store-indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.store-indicator:hover {
+    background: rgba(0, 243, 255, 0.7);
+}
+
+.store-indicator.indicator-active {
+    background: #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+    transform: scale(1.2);
+}
+
+/* ========== NOTA DE LA TIENDA ========== */
+.store-notice {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(0, 243, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.store-notice i {
+    color: #00f3ff;
+    font-size: 1.2rem;
+}
+
+.store-notice span {
+    font-size: 1rem;
+    color: #b0b0ff;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+    .store-title {
+        font-size: 2.5rem;
+    }
+    
+    .product-image {
+        height: 240px;
+    }
+    
+    .product-features {
+        justify-content: center;
+    }
+    
+    .feature {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .store-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .product-actions {
+        flex-direction: column;
+    }
+    
+    .store-notice {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .product-features {
+        gap: 10px;
+    }
+    
+    .feature {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .store-title {
+        font-size: 1.8rem;
+    }
+    
+    .store-subtitle {
+        display: block;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+    
+    .product-content {
+        padding: 20px;
+    }
+    
+    .product-title {
+        font-size: 1.5rem;
+    }
+    
+    .current-price {
+        font-size: 1.8rem;
+    }
+    
+    .store-carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+  
+/* ==============================
+   10. SECCIÓN GALERÍA
+   ============================== */
+#galeria {
+    scroll-margin-top: 100px;
+}
+
+.section-gallery  {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #7a0000; /* Rojo oscuro base */
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 50, 50, 0.95) 0%,
+      /* Rojo vibrante */ rgba(200, 30, 30, 0.7) 40%,
+      /* Rojo medio */ rgba(120, 10, 10, 0.9) 100% /* Rojo oscuro */
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #ff2222; /* Borde rojo brillante */
+
+  /* Sombra y efectos en rojo */
+  box-shadow:
+    inset 0 0 100px rgba(255, 0, 0, 0.4),
+    0 10px 40px rgba(255, 0, 0, 0.6);
+
+  /* Opcional: efecto de brillo pulsante */
+  animation: brillo-rojo-tetris 4s infinite alternate;
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.gallery-slider-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gallery-slider-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    border: 3px solid var(--color-primary);
+}
+
+input[type="radio"][name="gallery-slider"] {
+    display: none;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-lighter);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.slider-dot:hover {
+    background: var(--color-primary);
+    transform: scale(1.2);
+}
+
+/* ==============================
+   11. PIE DE PÁGINA (FOOTER)
+   ============================== */
+.footer-simple {
+    background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+    color: #fff;
+    padding: 3rem 3rem;
+    border-top: 3px solid var(--color-primary);
+    margin-top: 5rem;
+    position: relative;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+}
+
+.footer-volver-arriba {
+  width: 170px;
+  height: 44px;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-secondary);
+  color: #000;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 255, 0, 0.4);
+}
+
+.footer-volver-arriba:hover {
+  background: #fff;
+  transform: translateX(-50%) translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 255, 0, 0.6);
+}
+
+.footer-logo {
+  height: 90px;
+  width: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.footer-nav-lista {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.footer-enlace {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-enlace:hover {
+    color: var(--color-primary);
+}
+
+.footer-enlace::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-secondary);
+  transition: width 0.3s ease;
+}
+
+.footer-enlace:hover::after {
+  width: 100%;
+}
+
+/* ==============================
+   12. ANIMACIONES Y CLASES ÚTILES
+   ============================== */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    .hero-heading {
+        font-size: 2.5rem;
+    }
+    .gameplay-info {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==============================
+   12. BANNER DECORATIVO EN TODAS LAS SECCIONES
+   ============================== */
+
+#creador .banner, 
+#inicio .banner,
+#tienda .banner,
+#gameplay .banner,
+#galeria .banner,
+#historia .banner {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  height: 100px;
+  background-image: url("../multimedia/imagenes/Divider_Crop_1.png");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  display: block;
+  animation: caerDifuminado 1.5s ease-out forwards;
+  z-index: 5; /* Asegura que el banner esté sobre otros elementos de la sección */
+}
+
+@keyframes caerDifuminado {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==============================
+   12. ANIMACIONES CARRUSEL
+   ============================== */
+
+/* Animación principal del carrusel */
+@keyframes heroCarouselAuto {
+  0% {
+    transform: translateX(0%);
+  }
+  25% {
+    transform: translateX(0%);
+  }
+  33.33% {
+    transform: translateX(-33.333%);
+  }
+  58.33% {
+    transform: translateX(-33.333%);
+  }
+  66.66% {
+    transform: translateX(-66.666%);
+  }
+  91.66% {
+    transform: translateX(-66.666%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Versión escritorio para grid de 2 columnas */
+@media (min-width: 992px) {
+  .hero-slide-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-slide-text {
+    text-align: left;
+  }
+}
+/* Versión escritorio */
+@media (min-width: 768px) {
+  .hero-slide-text {
+    text-align: left;
+  }
+}
+
+/* Variantes de color para títulos */
+.hero-slide-title .text-purple {
+  color: var(--color-purpura);
+  font-weight: bold;
+}
+.hero-slide-title .text-orange {
+  color: var(--color-naranja);
+  font-weight: bold;
+}
+.hero-slide-title .text-cyan {
+  color: var(--color-cyan);
+  font-weight: bold;
+}
+.hero-slide-title .text-normal {
+  font-weight: normal;
+  color: white;
+}
+
+@media (min-width: 992px) {
+  .hero-slide-desc {
+    font-size: 18px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+         

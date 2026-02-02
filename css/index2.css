@@ -1,0 +1,1803 @@
+/* ============================================
+   1.- RESET Y CONFIGURACIONES GLOBALES
+   ============================================ */
+
+/* Reset básico para eliminar márgenes y paddings por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Incluye padding y border en el cálculo del ancho */
+}
+
+/* ===== Bloque: Variables globales ===== */
+:root {
+  --color-rojo: #ea0029;
+  --color-verde: #00ff00;
+  --color-azul: #0c62e3;
+  --color-purpura: #5912bc;
+  --color-naranja: #ff7f00;
+  --color-amarillo: #ffff00;
+  --color-cyan: #00ffff;
+  --bg-negro: #000000;
+  --bg-gris-claro: #e6e6e6;
+  --fuente-principal: "Press Start 2P", sans-serif;
+  --font-heading-now: "Barlow Condensed","Barlow Condensed Fallback";
+}
+
+/* === SISTEMA DE ESPACIADO === */
+:root {
+  --spacing-unit: 0.25rem; /* 4px */
+  --spacing-1: calc(var(--spacing-unit) * 1);  /* 4px */
+  --spacing-2: calc(var(--spacing-unit) * 2);  /* 8px */
+  --spacing-4: calc(var(--spacing-unit) * 4);  /* 16px */
+  --spacing-6: calc(var(--spacing-unit) * 6);  /* 24px */
+  --spacing-8: calc(var(--spacing-unit) * 8);  /* 32px */
+}
+
+/* ============================================
+   2.- ELEMENTOS BASE
+   ============================================ */
+
+/* Configuración para scroll suave en toda la página */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilos base del body */
+
+/* Contenedor para evitar scroll horizontal no deseado */
+html,
+body {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+body {
+  background-color: dodgerblue;
+}
+
+/* ============================================
+   3.- ENCABEZADO / HEADER
+   ============================================ */
+
+/* Header principal */
+.header-main {
+  background: transparent;
+  padding: 0% 10%;
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+/* Contenedor del header */
+.header-container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 91.6667%;
+  max-width: 96rem;
+  display: flex;
+  height: 100%;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.5rem;
+  background-color: #060606c9;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+  border-bottom-right-radius: 1rem;
+  border-bottom-left-radius: 1rem;
+}
+
+/* Logo del header */
+.header-logo-container {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 70px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.header-logo:hover {
+  transform: scale(1.35);
+}
+
+/* Navegación principal */
+.nav-main {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  color: #ffffff;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--color-verde, #00ff00);
+  background-color: rgba(0, 255, 0, 0.1);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-verde, #00ff00);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+/* ============================================
+    4.- NAVEGACIÓN PRINCIPAL
+   ============================================ */
+
+/* Navegación ya configurada en el Bloque de Cabecera */
+
+/* ============================================
+   5.- CONTENIDO PRINCIPAL
+   ============================================ */
+
+/* Contenedor principal con altura mínima */
+.contenedor-principal {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 120px); /* Resta altura del header y footer */
+}
+
+/* ============================================
+  6.-  SECCIÓN PORTADA / HERO
+   ============================================ */
+
+/* Portada con fondo fijo y gradiente superpuesto */
+.hero-section {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(0, 76, 255, 0.4);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.webp");
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* Alineado a la izquierda */
+  padding: 100px 10%; /* Espacio para el header fijo y margen lateral */
+  box-sizing: border-box;
+  height: 125%;
+  position: relative;
+}
+
+.hero-heading {
+  font-family: var(--font-heading-now), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  font-size: clamp(3rem, 5vw, 6rem);
+  line-height: 1.1;
+  color: #ffffff;
+  text-align: left;
+  max-width: 1000px;
+  width: auto;
+  margin: 1rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-heading-accent {
+  color: var(--color-cyan);
+  display: inline;
+}
+
+.hero-logo-wrapper { 
+  display: flex; 
+  justify-content: center; 
+  width: auto;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-logo { 
+  width: 100%; 
+  max-width: 400px;
+  height: auto; 
+}
+
+
+/* Subtítulo de la portada */
+.hero-section .hero-subtitle {
+  font-size: clamp(14px, 2vw, 20px);
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 0 2rem 0; /* Alineado a la izquierda */
+  line-height: 1.6;
+  text-align: left;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+/* --------|  Carrusel Portada (contenedor)  |-------- */
+/* (Eliminado para evitar conflicto con definición posterior) */
+
+/* Versión escritorio para grid de 2 columnas */
+/* ============================================
+   7.- CARRUSEL AUTOMÁTICO
+   ============================================ */
+
+/* Contenedor principal del carrusel */
+.hero-carousel {
+  position: relative;
+  width: 95%;
+  min-height: 400px;
+  max-width: 1200px;
+  margin: 2rem auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 2px solid var(--color-verde);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+}
+
+/* Pausa animación al hacer hover */
+.hero-carousel:hover .hero-carousel-track {
+  animation-play-state: paused;
+}
+
+/* Track del carrusel con animación automática */
+.hero-carousel-track {
+  display: flex;
+  width: 300%; /* Ajustado para 3 slides */
+  animation: heroCarouselAuto 15s infinite linear;
+}
+
+/* Animación principal del carrusel */
+@keyframes heroCarouselAuto {
+  0% {
+    transform: translateX(0%);
+  }
+  25% {
+    transform: translateX(0%);
+  }
+  33.33% {
+    transform: translateX(-33.333%);
+  }
+  58.33% {
+    transform: translateX(-33.333%);
+  }
+  66.66% {
+    transform: translateX(-66.666%);
+  }
+  91.66% {
+    transform: translateX(-66.666%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Slides individuales */
+.hero-carousel-slide {
+  width: 33.333%;
+  flex-shrink: 0;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+/* Contenido interno del slide */
+.hero-slide-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  height: 90%;
+}
+
+/* Versión escritorio para grid de 2 columnas */
+@media (min-width: 992px) {
+  .hero-slide-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Columna de texto */
+.hero-slide-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .hero-slide-text {
+    text-align: left;
+  }
+}
+
+/* Título del slide */
+.hero-slide-title {
+  font-family: var(--fuente-principal);
+  font-size: clamp(24px, 4vw, 36px);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+/* Variantes de color para títulos */
+.hero-slide-title .text-purple {
+  color: var(--color-purpura);
+  font-weight: bold;
+}
+.hero-slide-title .text-orange {
+  color: var(--color-naranja);
+  font-weight: bold;
+}
+.hero-slide-title .text-cyan {
+  color: var(--color-cyan);
+  font-weight: bold;
+}
+.hero-slide-title .text-normal {
+  font-weight: normal;
+  color: white;
+}
+
+/* Descripción del slide */
+.hero-slide-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  max-width: 500px;
+  color: #ddd;
+}
+
+@media (min-width: 992px) {
+  .hero-slide-desc {
+    font-size: 18px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Estilos base para botones */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  font-family: var(--fuente-principal);
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  min-width: 180px;
+  text-align: center;
+}
+
+/* Variantes de gradiente para botones */
+.btn-gradient-candy {
+  background: linear-gradient(
+    90deg,
+    var(--color-rojo),
+    var(--color-naranja),
+    var(--color-amarillo)
+  );
+  color: var(--bg-negro);
+}
+
+.btn-gradient-royal {
+  background: linear-gradient(90deg, var(--color-azul), var(--color-purpura));
+  color: white;
+}
+
+.btn-gradient-blue {
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-azul));
+  color: white;
+}
+
+/* Efecto hover para botones */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Columna de imagen */
+.hero-slide-image {
+  text-align: center;
+}
+
+.hero-slide-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--bg-gris-claro);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Botones de navegación (flechas) */
+.hero-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: 2px solid var(--color-verde);
+  padding: 15px;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.hero-carousel-btn:hover {
+  background: var(--color-verde);
+  color: var(--bg-negro);
+}
+
+/* Posicionamiento específico de botones */
+.hero-carousel-btn-prev {
+  left: 20px;
+}
+.hero-carousel-btn-next {
+  right: 20px;
+}
+
+/* Indicadores del carrusel */
+.hero-carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.hero-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.hero-indicator:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.indicator-active {
+  background: var(--color-verde);
+  transform: scale(1.2);
+}
+
+/* ============================================
+    ***  <!-- =========== FIN ...DE CARRUSEL AUTOMÁTICO SIN JS ****
+   ============================================ */
+
+/* ============================================
+   8.- BANNERS DECORATIVOS
+   ============================================ */
+
+/* Banner con imagen de fondo y animación de entrada */
+#creador .banner, 
+#inicio .banner,
+#tienda .banner,
+#gameplay .banner,
+#galeria .banner,
+#historia .banner {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  height: 100px;
+  background-image: url("../multimedia/imagenes/Divider_Crop_1.png");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  display: block;
+  animation: caerDifuminado 1.5s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Variantes específicas de banners */
+#creador .banner-separador-1,
+#historia .banner-separador-1,
+#tienda .banner-separador-1,
+#gameplay .banner-separador-1,
+#galeria .banner-separador-1,
+.banner-separador-1 {
+  margin-top: 40px;
+  margin-bottom: 0px;
+}
+#creador .banner-separador-2,
+#historia .banner-separador-2,
+#tienda .banner-separador-2,
+#gameplay .banner-separador-2,
+#galeria .banner-separador-2,
+.banner-separador-2 {
+  margin-top: 40px;
+  margin-bottom: 60px;
+}
+#creador .banner-separador-3,
+#historia .banner-separador-3,
+#tienda .banner-separador-3,
+#gameplay .banner-separador-3,
+#galeria .banner-separador-3,
+.banner-separador-3 {
+  margin-top: 60px;
+  margin-bottom: 40px;
+}
+
+/* Animación de entrada del banner */
+@keyframes caerDifuminado {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Variantes de banners */
+#creador .banner-parallax,
+#historia .banner-parallax,
+#tienda .banner-parallax,
+#gameplay .banner-parallax,
+#galeria .banner-parallax,
+.banner-parallax {
+  background-attachment: fixed;
+}
+.banner-border {
+  border-bottom: 3px solid var(--color-verde, #00ff00);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+#creador .banner-parallax,
+#historia .banner-parallax,
+#tienda .banner-parallax,
+#gameplay .banner-parallax,
+#galeria .banner-parallax,
+.banner-gradient::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+}
+
+/* ============================================
+    *****  <!-- =========== FIN ...DE  BANNERS DECORATIVOS  *******
+   ============================================ */
+
+/* ============================================
+    9.- SECCIONES DE CONTENIDO GENERAL
+   ============================================ */
+
+/* Divisor de secciones con estilo Tetris */
+.seccion-divisor {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-rojo) 0%,
+    var(--color-naranja) 20%,
+    var(--color-amarillo) 40%,
+    var(--color-verde) 60%,
+    var(--color-cyan) 80%,
+    var(--color-azul) 100%
+  );
+  margin: 4rem 0;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+/* ============================================
+   10.- ESTILOS ESPECÍFICOS POR SECCIÓN
+   ============================================ */
+
+/* ============================================
+   1. CLASES PARA TÍTULOS - TOTALMENTE INDEPENDIENTES
+   ============================================ */
+
+/* Título principal blanco con negrita */
+/* Título principal blanco / rojo según color que apliques */
+.section-history .section-title-red,
+.section-history {
+  text-align: left;
+}
+
+.section-title-white {
+  font-family: "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  box-sizing: border-box;
+  font-size: clamp(2.5rem, 2rem + 4vw, 5rem);
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 0 0 1rem 0;
+  display: block;
+}
+
+.section-title-red {
+  font-family: "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 0.01em;
+  font-weight: 800;
+  box-sizing: border-box;
+  font-size: clamp(2rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.05;
+  color: var(--color-rojo);
+  margin: 0 0 1rem 0;
+  display: block;
+}
+
+.title-accent-red {
+  color: var(--color-rojo);
+}
+
+.section-text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.history-text-color {
+  color: #ffffff; /* Ajustar si se requiere un color específico */
+}
+
+/* ============================================
+   2. CLASES PARA PÁRRAFOS - TOTALMENTE INDEPENDIENTES
+   ============================================ */
+
+/* Párrafo con fuente Tomorrow */
+.history-text-medium,
+.creator-text-medium,
+.gameplay-text-medium,
+.shop-text-medium,
+.gallery-text-medium {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.section-text-normal {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.section-text-centered {
+  text-align: center;
+}
+
+/* ============================================
+   3. CLASES UTILITARIAS PARA TEXTO
+   ============================================ */
+.section-paragraph-centered {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #ffffff;
+  max-width: 800px;
+  margin: 0 auto 1rem auto;
+  display: block;
+}
+
+/* Banner interno para títulos de sección */
+.section-banner-internal {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  padding: 2rem; 
+  border-radius: 16px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+    /* POSICIONAMIENTO A LA DERECHA */
+  position: absolute; 
+  top: 0; /* Ajusta según necesites */ 
+}
+
+/* Botón estilo Tetris */
+.btn-tetris-main {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--color-rojo);
+  color: white;
+  text-decoration: none;
+  font-family: var(--fuente-principal);
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  margin: 1rem auto; /* Centrado por defecto */
+}
+
+.section-history .btn-tetris-main {
+  margin-left: 0;
+  display: inline-block;
+}
+
+.btn-tetris-main:hover {
+  background-color: #c40022;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 0, 41, 0.4);
+}
+
+/* ============================================
+    Sección HISTORIA - Tema Cyan (I-piece)  
+   ============================================ */
+
+/* ===== Bloque: Sección Historia (tema y divisor) ===== */
+.content-section {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: rgba(122, 182, 251, 0.4);
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(0, 255, 255, 0.4) 0%,
+      rgba(0, 200, 255, 0.25) 25%,
+      rgba(89, 18, 188, 0.9) 100%
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+
+  min-height: 100vh;
+  /* IMPORTANTE: dejamos la sección en flujo normal,
+     sin centrar todo con flex */
+  display: block;
+  text-align: left;
+
+  /* Espacio interior para que no quede pegado al header fijo */
+  padding: 7rem 3rem 120px;
+
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #02634cee;
+  box-shadow:
+    inset 0 0 100px rgba(18, 116, 116, 0.2),
+    0 10px 40px rgba(0, 255, 255, 0.3);
+  position: relative;
+}
+
+/* ===== Bloque: Sección Historia (título) ===== */
+
+/* ===== Bloque: Sección Historia (thumbs) ===== */
+/* Thumbs / tarjetas en HISTORIA */
+#historia .historia-thumbs,
+#tienda .historia-thumbs {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  -webkit-tap-highlight-color: transparent;
+  --thumbs-slide-spacing: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 0.29rem + 1.79vw, 2rem);
+  margin-left: calc(var(--thumbs-slide-spacing) * -1);
+  padding-left: var(--thumbs-slide-spacing);
+  transform: translate3d(0px, 0px, 0px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  align-items: stretch;
+}
+#historia .historia-thumbs .thumb,
+#tienda .historia-thumbs .thumb {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease;
+}
+
+#historia .historia-thumbs .thumb img,
+#tienda .historia-thumbs .thumb img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+#historia .historia-thumbs .thumb::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--color-cyan, #00ffff);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+#historia .historia-thumbs .thumb-title,
+#tienda .historia-thumbs .thumb-title {
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: center;
+}
+
+.section-video-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 4rem 0;
+  padding: 0 5%;
+}
+
+.section-video-wrapper video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  border: 3px solid var(--color-azul);
+}
+
+/* ============================================
+   PIEZA L ESPECÍFICA PARA SECCIÓN HISTORIA
+   ============================================ */
+
+/* Contenedor para controlar posición */
+.section-deco-piece {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 22vw, 280px);
+  pointer-events: none;
+}
+
+/* Piezas decorativas */
+.deco-piece-l,
+.deco-piece-t,
+.deco-piece-z,
+.deco-piece-o,
+.deco-piece-j {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  top: clamp(-1rem, -3vw, 0rem);
+  width: clamp(180px, 20vw, 260px);
+  height: auto;
+  z-index: 1;
+  margin: 0;
+  display: block;
+}
+
+/* Mostrar solo en pantallas grandes */
+@media (min-width: 1024px) {
+  .deco-piece-l,
+  .deco-piece-t,
+  .deco-piece-z,
+  .deco-piece-o,
+  .deco-piece-j {
+    width: 240px;
+  }
+}
+
+/* Animación de las piezas */
+.deco-piece-anim {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 127, 0, 0.3));
+
+  /* Animación más sutil */
+  animation:
+    historia-flotar 8s ease-in-out infinite,
+    historia-brillar 4s ease-in-out infinite alternate;
+}
+
+/* Animaciones más suaves para historia */
+@keyframes historia-flotar {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(10deg);
+  }
+}
+
+@keyframes historia-brillar {
+  0% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+  }
+  100% {
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+  }
+}
+
+/* ============================================
+   Sección CREADOR (tarjetas)
+   ============================================ */
+.creator-cards {
+  --card-spacing: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 0.29rem + 1.79vw, 2rem);
+  margin: 2rem 0;
+  padding: 0 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.ui-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(240px, 22vw, 320px);
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  background: #ffffff;
+  scroll-snap-align: start;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25),
+    0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.ui-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.0) 50%
+  );
+  pointer-events: none;
+}
+
+.ui-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-weight: 700;
+  color: #111111;
+}
+
+.ui-card-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card-title {
+  font-size: 1rem;
+}
+
+.ui-card-media {
+  width: 100%;
+  height: calc(100% - 44px);
+  object-fit: cover;
+  display: block;
+}
+
+.ui-card-overlay-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.5rem;
+  color: #ffffff;
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+  line-height: 1.1;
+  padding: 0 0.75rem;
+  z-index: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================
+   Sección TIENDA (grid de productos)
+   ============================================ */
+.shop-grid {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(1rem, 0.5rem + 1vw, 1.5rem);
+  align-items: stretch;
+}
+
+.shop-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25),
+    0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-card-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.shop-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shop-card-title {
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111;
+  margin: 0;
+}
+
+.shop-card-desc {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+.shop-card-price {
+  font-family: var(--fuente-principal);
+  font-size: 1.125rem;
+  color: var(--color-rojo);
+  font-weight: 800;
+}
+
+.shop-card-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.btn-shop-buy {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(90deg, var(--color-azul), var(--color-purpura));
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.btn-shop-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(90deg, var(--color-azul), #c40022);
+}
+
+/* ============================================
+   Sección HISTORIA - Highlights
+   ============================================ */
+.history-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 3rem 0;
+  padding: 0 1rem;
+}
+
+.highlight-item {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease;
+  width: clamp(120px, 15vw, 180px);
+}
+
+.highlight-item:hover {
+  transform: translateY(-10px);
+}
+
+.highlight-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.highlight-title {
+  font-family: var(--font-heading-now, "Barlow Condensed"), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: center;
+}
+#tienda .card-title,
+#tienda .card-desc,
+#tienda .card-price,
+#tienda .card-actions,
+#tienda .btn-comprar {
+  display: none;
+}
+/* ============================================
+    Sección Galería - Tema rojo (T-piece) 
+   ============================================ */
+#galeria {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #7a0000; /* Rojo oscuro base */
+  background-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 50, 50, 0.95) 0%,
+      /* Rojo vibrante */ rgba(200, 30, 30, 0.7) 40%,
+      /* Rojo medio */ rgba(120, 10, 10, 0.9) 100% /* Rojo oscuro */
+    ),
+    url("../multimedia/imagenes/fomdo.png");
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-bottom: 3px solid var(--color-rojo);
+  border-top: 4px solid #ff2222; /* Borde rojo brillante */
+
+  /* Sombra y efectos en rojo */
+  box-shadow:
+    inset 0 0 100px rgba(255, 0, 0, 0.4),
+    0 10px 40px rgba(255, 0, 0, 0.6);
+
+  /* Opcional: efecto de brillo pulsante */
+  animation: brillo-rojo-tetris 4s infinite alternate;
+  position: relative;
+  padding-bottom: 120px;
+}
+
+/* Opcional: Animación de brillo para el fondo rojo */
+@keyframes brillo-rojo-tetris {
+  0% {
+    box-shadow:
+      inset 0 0 80px rgba(255, 0, 0, 0.3),
+      0 8px 30px rgba(255, 0, 0, 0.4);
+  }
+  100% {
+    box-shadow:
+      inset 0 0 120px rgba(255, 50, 50, 0.6),
+      0 12px 50px rgba(255, 30, 30, 0.8);
+  }
+}
+
+/* ===== Bloque: Sección Galería (contenido) ===== */
+.gallery-body {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ============================================
+    SLIDER GALERIA  
+   ============================================ */
+
+/* Contenedor del slider */
+.gallery-slider-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  overflow: hidden;
+}
+
+.gallery-slider-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-slider-container .slides {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 0 12px;
+}
+
+.gallery-slider-container .slide {
+  flex: 0 0 auto;
+  min-width: clamp(280px, 60vw, 640px);
+  scroll-snap-align: center;
+}
+
+.gallery-slider-container .slide img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.gallery-slider-container input,
+.gallery-slider-container .slider-controls,
+.gallery-slider-container .slider-arrows {
+  display: none;
+}
+
+.btn-galeria {
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+  border: none;
+}
+
+/* ============================================
+   11.- PIE DE PÁGINA / FOOTER
+   ============================================ */
+
+/* Footer con gradiente y bordes superiores */
+.footer-simple {
+  background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+  color: #fff;
+  padding: 20px 20px 30px;
+  border-top: 2px solid var(--color-verde, #00ff00);
+  margin-top: 0px;
+  position: relative;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.footer-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Logo y eslogan del footer */
+.footer-marca {
+  margin-bottom: 30px;
+  padding-top: 40px;
+}
+
+.footer-logo {
+  position: relative;
+  z-index: 2;
+  height: 80px;
+  padding-top: 10px;
+  width: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.footer-eslogan {
+  color: #aaa;
+  font-size: 16px;
+  font-style: italic;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* Divisor del footer */
+.footer-divisor {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 0, 0.3),
+    rgba(0, 255, 0, 0.6),
+    rgba(0, 255, 0, 0.3),
+    transparent
+  );
+  margin: 30px auto;
+  max-width: 800px;
+}
+/* ---------------------   */
+/* Navegación del footer */
+.footer-nav {
+  margin-bottom: 30px;
+}
+
+.footer-nav-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-enlace {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 15px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-enlace:hover {
+  color: var(--color-verde, #00ff00);
+  background: rgba(0, 255, 0, 0.1);
+}
+
+.footer-enlace::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--color-verde, #00ff00);
+  transition: width 0.3s ease;
+}
+
+.footer-enlace:hover::after {
+  width: 80%;
+}
+/* ------------------------  */
+
+/* Enlaces legales */
+.footer-legal-links {
+  margin: 25px 0;
+  color: #888;
+  font-size: 14px;
+}
+
+.legal-link {
+  color: #aaa;
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s ease;
+}
+
+.legal-link:hover {
+  color: var(--color-verde, #00ff00);
+}
+
+.separador {
+  margin: 0 5px;
+  color: #666;
+}
+
+.footer-social {
+  margin-bottom: 2rem;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-icon {
+  color: #fff;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-5px);
+  color: var(--color-verde);
+}
+
+.footer-copyright {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.footer-educativo {
+  font-size: 0.8rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.footer-creditos {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.creditos-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.creditos-label {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #555;
+}
+
+.creditos-nombres {
+  color: #999;
+}
+
+.creditos-proyecto {
+  font-size: 0.8rem;
+  color: #444;
+}
+
+/* Botón volver arriba */
+.footer-volver-arriba {
+  width: 170px;
+  height: 44px;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-verde, #00ff00);
+  color: #000;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 255, 0, 0.4);
+}
+
+.footer-volver-arriba:hover {
+  background: #fff;
+  transform: translateX(-50%) translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 255, 0, 0.6);
+}
+
+.volver-arriba-icon {
+  fill: currentColor;
+}
+
+/* Efecto de brillo animado en el footer */
+.footer-simple::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-verde, #00ff00),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: brilloFooter 3s infinite;
+}
+
+@keyframes brilloFooter {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   12.- RESPONSIVE DESIGN
+   ============================================ */
+
+/* Responsive para tablets */
+@media (max-width: 991px) and (min-width: 768px) {
+  .carousel-slide {
+    padding: 30px;
+  }
+  .slide-content {
+    gap: 30px;
+  }
+  .btn {
+    padding: 12px 24px;
+    min-width: 160px;
+  }
+
+  /* Secciones de contenido */
+  .contenido-seccion {
+    padding: 60px 20px;
+    min-height: 400px;
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 767px) {
+  /* Carrusel móvil */
+  .carousel-container {
+    margin: 20px auto;
+    border-radius: 12px;
+  }
+  .carousel-slide {
+    padding: 20px;
+  }
+  .slide-content {
+    gap: 20px;
+  }
+  .slide-title {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  .slide-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    min-width: 140px;
+  }
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    padding: 10px;
+  }
+  .carousel-btn.prev {
+    left: 10px;
+  }
+  .carousel-btn.next {
+    right: 10px;
+  }
+  .carousel-indicators {
+    bottom: 10px;
+  }
+
+  /* Banners */
+  .banner {
+    background-size: cover;
+    background-position: bottom center;
+  }
+
+  /* Secciones de contenido */
+  .contenido-seccion {
+    padding: 40px 15px;
+  }
+
+  /* Reducir efectos en móviles para mejor performance */
+  #historia,
+  #creador,
+  #gameplay,
+  #tienda,
+  #galeria {
+    animation: none;
+    box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Footer móvil */
+  .footer-simple {
+    padding: 40px 15px 25px;
+    margin-top: 60px;
+  }
+  .footer-logo {
+    height: 50px;
+  }
+  .footer-nav-lista {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .footer-nav-lista li {
+    margin: 5px 0;
+  }
+  .footer-enlace {
+    display: block;
+    padding: 10px;
+  }
+  .social-icons {
+    gap: 15px;
+  }
+  .social-icon {
+    width: 45px;
+    height: 45px;
+  }
+  .social-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .footer-legal-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .separador {
+    display: none;
+  }
+  .footer-volver-arriba {
+    top: 20px;
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+  .copyright-text,
+  .educativo-text {
+    font-size: 13px;
+  }
+  .creditos-nombres {
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   13.- ACCESIBILIDAD
+   ============================================ */
+
+/* Enfoque visible para navegación por teclado */
+.carousel-btn:focus,
+.indicator:focus,
+.btn:focus,
+.footer-enlace:focus,
+.social-icon:focus {
+  outline: 2px solid var(--color-verde);
+  outline-offset: 2px;
+}
+
+/* Preferencias de contraste alto */
+@media (prefers-contrast: high) {
+  .btn {
+    border: 2px solid white;
+  }
+  .slide-title .text-normal {
+    color: #fff;
+  }
+}
+
+/* Preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .banner,
+  .carousel-track,
+  .titulo-tetris,
+  .seccion-divisor,
+  .footer-simple *,
+  .footer-simple::before,
+  #historia,
+  #creador,
+  #gameplay,
+  #tienda,
+  #galeria {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Modo oscuro del sistema */
+@media (prefers-color-scheme: dark) {
+  .carousel-container {
+    background: rgba(20, 20, 30, 0.9);
+  }
+  .footer-simple {
+    background: linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+  }
+}
+
+/* ============================================
+   14.- UTILIDADES
+   ============================================ */
+
+/* Clases utilitarias */
+.texto-centrado {
+  text-align: center;
+}
+.oculto {
+  display: none;
+}
+.sombra {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+.cargando {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Highlight para scroll suave  */
+.contenido-seccion:target {
+  animation: highlight 1.5s ease;
+}
+
+@keyframes highlight {
+  0% {
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+  100% {
+    background-color: inherit;
+  }
+}
