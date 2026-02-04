@@ -586,8 +586,11 @@ body {
 }
 
 .inicio-carrusel-boton:hover {
-  background: var(--color-verde);
-  color: var(--bg-negro);
+  background: var(--color-orange);
+  color: var(--text-primary);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(255, 165, 0, 0.507);
+  border-color: var(--color-dark);
 }
 
 .inicio-carrusel-boton-anterior {
@@ -824,97 +827,110 @@ body {
 .tienda-carrusel {
   position: relative;
   overflow: hidden;
-  margin-bottom: 2rem;
+  margin: 2rem auto; /* Centrar el carrusel */
+  max-width: var(--max-width); /* Limitar el ancho */
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.561);
+  border: 2px solid var(--color-yellow); /* Usar un color de borde apropiado */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.515);
+  z-index: 2;
 }
 
 .tienda-carrusel-pista {
   display: flex;
-  transition: transform 0.5s ease-in-out;
+  width: calc(100% * (4 / 3)); /* 4 productos, 3 visibles a la vez */
+  animation: tiendaCarouselAuto 20s infinite linear; /* Animación automática */
 }
 
-.tienda-diapositiva-contenido {
+.tienda-producto {
+  flex: 0 0 calc(100% / 3); /* Mostrar 3 productos a la vez */
+  box-sizing: border-box;
+  padding: 1rem;
+  text-align: center;
   background-color: #2a2a2a;
   border-radius: 10px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  margin: 0.5rem; /* Espacio entre productos */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
-  max-width: 350px;
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  justify-content: space-between;
 }
 
-.tienda-diapositiva-contenido:hover {
+.tienda-producto:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 255, 255, 0.4);
+  box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4); /* Sombra al pasar el ratón */
 }
 
-.tienda-diapositiva-imagen {
+.tienda-producto-imagen {
   width: 100%;
-  height: 250px;
-  overflow: hidden;
-  border-bottom: 1px solid #333;
-}
-
-.tienda-diapositiva-imagen img {
-  width: 100%;
-  height: 100%;
+  height: 200px; /* Altura fija para las imágenes */
   object-fit: cover;
-  transition: transform 0.3s ease;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 2px solid var(--color-orange);
 }
 
-.tienda-diapositiva-contenido:hover .tienda-diapositiva-imagen img {
-  transform: scale(1.05);
+.tienda-producto-nombre {
+  font-family: var(--font-heading-now);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
 }
 
-.tienda-diapositiva-precio {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-bottom: 1.5rem;
-}
-
-.current-price {
-  font-size: 1.8rem;
+.tienda-producto-precio {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
   font-weight: bold;
-  color: var(--color-success);
+  color: var(--color-success); /* Color para el precio */
+  margin-bottom: 1rem;
 }
 
-.original-price {
-  font-size: 1rem;
-  color: #888;
-  text-decoration: line-through;
+/* Animación para el carrusel de la tienda */
+@keyframes tiendaCarouselAuto {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-100% / 4)); /* Mover un producto completo */
+  }
 }
 
-.discount {
-  background-color: var(--color-danger);
-  color: white;
-  padding: 3px 8px;
-  border-radius: 5px;
-  font-size: 0.8rem;
-  font-weight: bold;
+/* Media queries para responsividad */
+@media (max-width: 1024px) {
+  .tienda-producto {
+    flex: 0 0 calc(100% / 2); /* Mostrar 2 productos en pantallas medianas */
+  }
+  .tienda-carrusel-pista {
+    width: calc(100% * (4 / 2)); /* 4 productos, 2 visibles a la vez */
+    animation: tiendaCarouselAutoMedium 20s infinite linear;
+  }
+  @keyframes tiendaCarouselAutoMedium {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% / 2)); /* Mover un producto completo */
+    }
+  }
 }
 
-.product-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.boton-agregar-carrito {
-  background-color: var(--color-info);
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.boton-agregar-carrito:hover {
-  background-color: #0056b3;
+@media (max-width: 768px) {
+  .tienda-producto {
+    flex: 0 0 100%; /* Mostrar 1 producto en pantallas pequeñas */
+  }
+  .tienda-carrusel-pista {
+    width: calc(100% * 4); /* 4 productos, 1 visible a la vez */
+    animation: tiendaCarouselAutoSmall 20s infinite linear;
+  }
+  @keyframes tiendaCarouselAutoSmall {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% / 1)); /* Mover un producto completo */
+    }
+  }
 }
 
 /* ==============================
